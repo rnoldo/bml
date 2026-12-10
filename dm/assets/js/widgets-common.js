@@ -516,7 +516,12 @@ window.__BIRD_CALL_WAVEFORMS__ = {"indian-cuckoo":{"audio":"assets/indian-cuckoo
       resizeObserver = new ResizeObserver(() => measureAll());
     }
 
-    window.addEventListener('resize', measureAll, { passive: true });
+    let _utbW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === _utbW) return;
+      _utbW = window.innerWidth;
+      measureAll();
+    }, { passive: true });
     document.fonts?.ready?.then(measureAll);
 
     // Clear touch-pinned state when tapping outside any .utb (skip controls opting out)

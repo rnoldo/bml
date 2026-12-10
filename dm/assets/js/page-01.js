@@ -204,6 +204,7 @@
     antialias: false,
     alpha: false,
     powerPreference: 'low-power',
+    preserveDrawingBuffer: true,
   });
 
   if (!gl) {
@@ -555,11 +556,17 @@ void main() {
     gl.deleteTexture(pair.tex);
   }
 
-  function resize() {
-    const scale = Math.min(0.55, 860 / Math.max(window.innerWidth, 1));
-    const w = Math.max(1, Math.floor(window.innerWidth * scale));
-    const h = Math.max(1, Math.floor(window.innerHeight * scale));
-    if (w === width && h === height && fboA && fboB) return;
+  let _lastWinW = 0, _lastWinH = 0;
+  function resize(force = false) {
+    const vw = window.innerWidth;
+    const vh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+    if (!force && _lastWinW && vw === _lastWinW && Math.abs(vh - _lastWinH) < 220 && fboA && fboB) return false;
+    _lastWinW = vw;
+    _lastWinH = vh;
+    const scale = Math.min(0.55, 860 / Math.max(vw, 1));
+    const w = Math.max(1, Math.floor(vw * scale));
+    const h = Math.max(1, Math.floor(vh * scale));
+    if (w === width && h === height && fboA && fboB) return false;
     width = w;
     height = h;
     canvas.width = width;
@@ -569,6 +576,7 @@ void main() {
     fboA = createFbo(width, height);
     fboB = createFbo(width, height);
     gl.viewport(0, 0, width, height);
+    return true;
   }
 
   /* -------------------------------------------------------------
@@ -721,12 +729,16 @@ void main() {
   let paused = false;
   let pauseTimer = null;
 
+  let _lastDrawTs = 0;
   function loop(ts) {
     if (paused || document.hidden) {
       rafId = 0;
       return;
     }
-    renderFrame(ts, false);
+    if (ts - _lastDrawTs >= 32) {
+      _lastDrawTs = ts;
+      renderFrame(ts, false);
+    }
     if (reducedMotion.matches) {
       rafId = 0;
       return;
@@ -776,8 +788,7 @@ void main() {
       if (resizeRaf) return;
       resizeRaf = requestAnimationFrame(() => {
         resizeRaf = 0;
-        resize();
-        if (reducedMotion.matches) renderFrame(performance.now(), true);
+        if (resize(false)) renderFrame(performance.now(), true);
       });
     },
     { passive: true }

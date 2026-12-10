@@ -940,7 +940,7 @@ const root = document.documentElement;
 
     let h1Raf = 0, pnx = 0.5, pny = 0.5;
     window.addEventListener('pointermove', (e) => {
-      if (reduced) return;
+      if (reduced || e.pointerType !== 'mouse') return;
       pnx = e.clientX / window.innerWidth;
       pny = e.clientY / window.innerHeight;
       if (h1Raf) return;
@@ -961,7 +961,7 @@ const root = document.documentElement;
     function bootCaustics() {
     const canvas = document.getElementById('caustic-canvas');
     if (!canvas) return;
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
 
     if (gl) {
       const vs = `#version 300 es
@@ -1082,18 +1082,26 @@ const root = document.documentElement;
       const uRippleCount = gl.getUniformLocation(prog, 'uRippleCount');
       const ripArr = new Float32Array(18);
 
-      function resize() {
-        const scale = Math.min(0.55, 920 / Math.max(window.innerWidth, 1));
-        canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
-        canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+      let _lw = 0, _lh = 0, _lastTs = 0;
+      function resize(force = false) {
+        const nw = window.innerWidth;
+        const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+        if (!force && _lw && nw === _lw && Math.abs(nh - _lh) < 220) return false;
+        _lw = nw; _lh = nh;
+        const scale = Math.min(0.55, 920 / Math.max(nw, 1));
+        canvas.width = Math.max(1, Math.floor(nw * scale));
+        canvas.height = Math.max(1, Math.floor(nh * scale));
         gl.viewport(0, 0, canvas.width, canvas.height);
+        return true;
       }
-      resize();
-      window.addEventListener('resize', resize);
+      resize(true);
+      window.addEventListener('resize', () => { if (resize(false)) { _lastTs = 0; frame(performance.now()); } });
 
       let rafId = 0;
       function frame(ts) {
         if (document.hidden) { rafId = 0; return; }
+        if (ts - _lastTs < 32 && !reduced) { rafId = requestAnimationFrame(frame); return; }
+        _lastTs = ts;
         currentTime = reduced ? 0 : ts * 0.001;
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, currentTime);

@@ -249,7 +249,7 @@
         widthAnim = null;
       }
 
-      if (Math.abs(toW - fromW) > 0.5) {
+      if (Math.abs(toW - fromW) > 10 && !matchMedia('(hover: none)').matches) {
         widthAnim = button.animate(
           [{ width: `${fromW}px` }, { width: `${toW}px` }],
           SPATIAL_DEFAULT
@@ -825,10 +825,16 @@
     const minPath = buildMinutePath(minuteFrac * Math.PI * 2);
     const hourPath = buildHourPath(hourFrac * Math.PI * 2);
 
-    inst.minLower.setAttribute('d', minPath);
-    inst.minUpper.setAttribute('d', minPath);
-    inst.hourLower.setAttribute('d', hourPath);
-    inst.hourUpper.setAttribute('d', hourPath);
+    if (inst._lastMin !== minPath) {
+      inst._lastMin = minPath;
+      inst.minLower.setAttribute('d', minPath);
+      inst.minUpper.setAttribute('d', minPath);
+    }
+    if (inst._lastHour !== hourPath) {
+      inst._lastHour = hourPath;
+      inst.hourLower.setAttribute('d', hourPath);
+      inst.hourUpper.setAttribute('d', hourPath);
+    }
 
     const timeStr = `${pad2(h24)}:${pad2(m)}`;
     inst.readoutTime.textContent = timeStr;
@@ -871,7 +877,7 @@
       rafId = requestAnimationFrame(frame);
     } else if (globalMode === 'live') {
       renderAll();
-      tickTimer = setInterval(renderAll, 1000);
+      tickTimer = setInterval(renderAll, 15000);
     } else {
       renderAll();
     }
@@ -1212,8 +1218,8 @@
       }
       updateField();
     });
-    window.addEventListener('resize', updateField);
-    window.addEventListener('scroll', updateField, { passive: true });
+    window.addEventListener('resize', () => { if (pinnedTrigger || hoveringTrigger) updateField(); });
+    window.addEventListener('scroll', () => { if (pinnedTrigger || hoveringTrigger) updateField(); }, { passive: true });
   }
 
   function mount(trigger) {
@@ -1300,45 +1306,57 @@ const root = document.documentElement;
     }
     requestAnimationFrame(measureChars);
     if (document.fonts?.ready) document.fonts.ready.then(measureChars);
-    window.addEventListener('resize', measureChars);
+    let _mcW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === _mcW) return; _mcW = window.innerWidth; measureChars(); });
 
     let px = -999, py = -999, kRaf = 0;
+    const lastFvs = new Array(chars.length).fill('');
+    function resetKineticChars() {
+      wordEl.classList.remove('is-pointer-active');
+      for (let i = 0; i < chars.length; i++) {
+        if (lastFvs[i]) { lastFvs[i] = ''; chars[i].style.fontVariationSettings = ''; }
+        chars[i].classList.remove('is-hot');
+      }
+    }
+    function updateKineticChars() {
+      kRaf = 0;
+      if (document.hidden || px <= -100) { resetKineticChars(); return; }
+      const sy = window.scrollY;
+      let anyNear = false;
+      for (let i = 0; i < chars.length; i++) {
+        const c = charCenters[i];
+        const dist = c ? Math.hypot(px - c.x, (py + sy) - c.y) : 9999;
+        if (dist < 260) { anyNear = true; break; }
+      }
+      if (!anyNear) { resetKineticChars(); return; }
+      wordEl.classList.add('is-pointer-active');
+      for (let i = 0; i < chars.length; i++) {
+        const el = chars[i];
+        const c = charCenters[i];
+        const dist = c ? Math.hypot(px - c.x, (py + sy) - c.y) : 9999;
+        const prox = Math.max(0, 1 - dist / 240);
+        const wght = Math.round(450 + prox * 260);
+        const wdth = Math.round(100 + prox * 16);
+        const slnt = (-4 - prox * 6).toFixed(1);
+        const fvs = `"wght" ${wght}, "wdth" ${wdth}, "GRAD" ${Math.round(prox * 60)}, "slnt" ${slnt}, "opsz" 48`;
+        if (lastFvs[i] !== fvs) {
+          lastFvs[i] = fvs;
+          el.style.fontVariationSettings = fvs;
+        }
+        el.classList.toggle('is-hot', prox > 0.45);
+      }
+    }
     window.addEventListener('pointermove', (e) => {
+      if (reduced || e.pointerType !== 'mouse') return;
       px = e.clientX;
       py = e.clientY;
+      if (!kRaf) kRaf = requestAnimationFrame(updateKineticChars);
     }, { passive: true });
-    window.addEventListener('pointerleave', () => { px = -999; py = -999; });
-
-    const lastFvs = new Array(chars.length).fill('');
-    let lastIdleTs = 0;
-    function updateKineticChars(ts) {
-      if (document.hidden) { kRaf = 0; return; }
-      const now = ts || 0;
-      const pointerNear = px > -100;
-      if (pointerNear || now - lastIdleTs >= 66) {
-        lastIdleTs = now;
-        const t = now * 0.002;
-        const sy = window.scrollY;
-        for (let i = 0; i < chars.length; i++) {
-          const el = chars[i];
-          const c = charCenters[i];
-          const dist = c && pointerNear ? Math.hypot(px - c.x, (py + sy) - c.y) : 9999;
-          const prox = Math.max(0, 1 - dist / 240);
-          const idleWave = reduced ? 0 : Math.sin(t + i * 0.55) * 0.5 + 0.5;
-          const wght = Math.round(420 + idleWave * 50 + prox * 260);
-          const wdth = Math.round(98 + idleWave * 4 + prox * 16);
-          const slnt = (-5 - prox * 5).toFixed(1);
-          const fvs = `"wght" ${wght}, "wdth" ${wdth}, "GRAD" ${Math.round(prox * 60)}, "slnt" ${slnt}, "opsz" 48`;
-          if (lastFvs[i] !== fvs) {
-            lastFvs[i] = fvs;
-            el.style.fontVariationSettings = fvs;
-          }
-          el.classList.toggle('is-hot', prox > 0.45);
-        }
-      }
-      if (!reduced) kRaf = requestAnimationFrame(updateKineticChars);
-    }
-    kRaf = requestAnimationFrame(updateKineticChars);
+    window.addEventListener('pointerleave', () => {
+      px = -999; py = -999;
+      if (kRaf) { cancelAnimationFrame(kRaf); kRaf = 0; }
+      resetKineticChars();
+    });
 
     // Palette Switcher
     const palList = [
@@ -1368,9 +1386,14 @@ const root = document.documentElement;
     const ctx = canvas.getContext('2d');
     let cw = 0, ch = 0, hRaf = 0;
 
+    let _lw = 0, _lh = 0, _lastHt = 0;
     function resize() {
-      cw = window.innerWidth;
-      ch = window.innerHeight;
+      const nw = window.innerWidth;
+      const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+      if (_lw && nw === _lw && Math.abs(nh - _lh) < 220) return;
+      _lw = nw; _lh = nh;
+      cw = nw;
+      ch = nh;
       canvas.width = cw;
       canvas.height = ch;
     }
@@ -1379,6 +1402,8 @@ const root = document.documentElement;
 
     function drawHalftone(ts) {
       if (document.hidden) { hRaf = 0; return; }
+      if (ts - _lastHt < 32 && !reduced) { hRaf = requestAnimationFrame(drawHalftone); return; }
+      _lastHt = ts;
       const t = (ts || 0) * 0.0008;
       ctx.clearRect(0, 0, cw, ch);
       const cfg = palConfig[activePal];

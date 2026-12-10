@@ -574,7 +574,8 @@
   function bindGlobals() {
     if (globalsBound) return;
     globalsBound = true;
-    window.addEventListener('resize', resizeAll);
+    let _mtW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === _mtW) return; _mtW = window.innerWidth; resizeAll(); });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(resizeAll);
     }
@@ -1956,10 +1957,11 @@ const root = document.documentElement;
     }
 
     const canvas = document.getElementById('topo-canvas');
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
     let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
 
     window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
       tx = e.clientX / window.innerWidth;
       ty = e.clientY / window.innerHeight;
     }, { passive: true });
@@ -2088,19 +2090,27 @@ const root = document.documentElement;
       const uTime = gl.getUniformLocation(prog, 'uTime');
       const uTheme = gl.getUniformLocation(prog, 'uTheme');
 
-      function resize() {
-        const scale = Math.min(0.8, 1150 / Math.max(window.innerWidth, 1));
-        canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
-        canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+      let _lw = 0, _lh = 0, _lastTs = 0;
+      function resize(force = false) {
+        const nw = window.innerWidth;
+        const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+        if (!force && _lw && nw === _lw && Math.abs(nh - _lh) < 220) return false;
+        _lw = nw; _lh = nh;
+        const scale = Math.min(0.7, 1020 / Math.max(nw, 1));
+        canvas.width = Math.max(1, Math.floor(nw * scale));
+        canvas.height = Math.max(1, Math.floor(nh * scale));
         gl.viewport(0, 0, canvas.width, canvas.height);
+        return true;
       }
-      resize();
-      window.addEventListener('resize', resize);
+      resize(true);
+      window.addEventListener('resize', () => { if (resize(false)) { _lastTs = 0; frame(performance.now()); } });
 
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let rafId = 0;
       function frame(ts) {
         if (document.hidden) { rafId = 0; return; }
+        if (ts - _lastTs < 32 && !reduced) { rafId = requestAnimationFrame(frame); return; }
+        _lastTs = ts;
         mx += (tx - mx) * 0.08;
         my += (ty - my) * 0.08;
         gl.uniform2f(uRes, canvas.width, canvas.height);

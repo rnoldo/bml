@@ -1206,10 +1206,16 @@
     const minPath = buildMinutePath(minuteFrac * Math.PI * 2);
     const hourPath = buildHourPath(hourFrac * Math.PI * 2);
 
-    inst.minLower.setAttribute('d', minPath);
-    inst.minUpper.setAttribute('d', minPath);
-    inst.hourLower.setAttribute('d', hourPath);
-    inst.hourUpper.setAttribute('d', hourPath);
+    if (inst._lastMin !== minPath) {
+      inst._lastMin = minPath;
+      inst.minLower.setAttribute('d', minPath);
+      inst.minUpper.setAttribute('d', minPath);
+    }
+    if (inst._lastHour !== hourPath) {
+      inst._lastHour = hourPath;
+      inst.hourLower.setAttribute('d', hourPath);
+      inst.hourUpper.setAttribute('d', hourPath);
+    }
 
     const timeStr = `${pad2(h24)}:${pad2(m)}`;
     inst.readoutTime.textContent = timeStr;
@@ -1252,7 +1258,7 @@
       rafId = requestAnimationFrame(frame);
     } else if (globalMode === 'live') {
       renderAll();
-      tickTimer = setInterval(renderAll, 1000);
+      tickTimer = setInterval(renderAll, 15000);
     } else {
       renderAll();
     }
@@ -1680,7 +1686,7 @@
         widthAnim = null;
       }
 
-      if (Math.abs(toW - fromW) > 0.5) {
+      if (Math.abs(toW - fromW) > 10 && !matchMedia('(hover: none)').matches) {
         widthAnim = button.animate(
           [{ width: `${fromW}px` }, { width: `${toW}px` }],
           SPATIAL_DEFAULT
@@ -1927,9 +1933,14 @@ const root = document.documentElement;
       }
     }
 
+    let _lw = 0, _lh = 0, _lastTs = 0;
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      const nw = window.innerWidth;
+      const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+      if (_lw && nw === _lw && Math.abs(nh - _lh) < 220) return;
+      _lw = nw; _lh = nh;
+      w = nw;
+      h = nh;
       canvas.width = w;
       canvas.height = h;
       buildStaticGrid();
@@ -1941,6 +1952,8 @@ const root = document.documentElement;
 
     function draw(ts) {
       if (document.hidden) { rafId = 0; return; }
+      if (ts - _lastTs < 32 && !reduced) { rafId = requestAnimationFrame(draw); return; }
+      _lastTs = ts;
       const t = (ts || 0) * 0.001;
       if (!reduced) sweep = (t * 0.62) % (Math.PI * 2);
 

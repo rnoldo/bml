@@ -249,7 +249,7 @@
         widthAnim = null;
       }
 
-      if (Math.abs(toW - fromW) > 0.5) {
+      if (Math.abs(toW - fromW) > 10 && !matchMedia('(hover: none)').matches) {
         widthAnim = button.animate(
           [{ width: `${fromW}px` }, { width: `${toW}px` }],
           SPATIAL_DEFAULT
@@ -805,9 +805,14 @@ const root = document.documentElement;
       };
     }
 
+    let _lw = 0, _lh = 0;
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      const nw = window.innerWidth;
+      const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+      if (_lw && nw === _lw && Math.abs(nh - _lh) < 220) return;
+      _lw = nw; _lh = nh;
+      w = nw;
+      h = nh;
       canvas.width = w;
       canvas.height = h;
       buildPlates();
@@ -840,6 +845,7 @@ const root = document.documentElement;
     requestAnimationFrame(resize);
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
       pointer.x = e.clientX / window.innerWidth;
       pointer.y = e.clientY / window.innerHeight;
       if (!drawScheduled) {

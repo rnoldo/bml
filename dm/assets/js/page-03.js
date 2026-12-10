@@ -55,9 +55,14 @@
       target.restore();
     }
 
+    let _lw = 0, _lh = 0;
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      const nw = window.innerWidth;
+      const nh = Math.max(window.innerHeight, canvas.clientHeight || 0);
+      if (_lw && nw === _lw && Math.abs(nh - _lh) < 220) return;
+      _lw = nw; _lh = nh;
+      w = nw;
+      h = nh;
       canvas.width = w;
       canvas.height = h;
       ridgeCache.width = w;
