@@ -1,0 +1,3285 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-tide="morning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bfe6ea">
+  <title>08 水波折射 · Wetland Caustics — birding.me Studio</title>
+  <link rel="preload" as="image" href="../assets/site/assets/lin-yu.webp">
+  <link rel="preload" as="image" href="../assets/site/assets/spoonbill.webp">
+  <link rel="preload" as="image" href="../assets/site/assets/kingfisher.webp">
+  <style data-zero-lag-css>
+/* === ../shared/studio-fonts.css === */
+/* Self-hosted Latin variable & display fonts for birding.me Studio (0 external network latency) */
+
+/* fraunces (latin) */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/fraunces-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* fraunces (latin) */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/fraunces-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* recursive (latin) */
+@font-face {
+  font-family: 'Recursive';
+  font-style: oblique 0deg 15deg;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(../assets/fonts/recursive-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* roboto-flex (latin) */
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: oblique 0deg 10deg;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url(../assets/fonts/roboto-flex-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* space-grotesk (latin) */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/space-grotesk-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cormorant (latin) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cormorant (latin) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cormorant (latin) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-latin-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cormorant (latin) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-latin-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cormorant (latin) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/cormorant-latin-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* space-mono (latin) */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/space-mono-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* space-mono (latin) */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/space-mono-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* === ../../widgets/avatar/inline-hover/component.css === */
+/* Avatar · Inline Hover Portrait (Above · 6u = 1.50em) */
+.identity {
+  white-space: nowrap;
+}
+
+.portrait-trigger {
+  --u: .25em;
+  --inline-portrait-size: calc(var(--u) * 6);
+  display: inline-block;
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: .2em;
+  white-space: nowrap;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portrait {
+  display: inline-block;
+  width: var(--inline-portrait-size, 1.5em);
+  height: var(--inline-portrait-size, 1.5em);
+  margin-inline: .16em .075em;
+  vertical-align: -.36em;
+  border-radius: .20em;
+  object-fit: cover;
+  background: #344438;
+  transform-origin: center bottom;
+  transition: transform .3s cubic-bezier(.2, .75, .25, 1), box-shadow .25s ease-out;
+  pointer-events: none;
+}
+
+.portrait-trigger[aria-pressed="true"],
+.portrait-trigger:focus-visible {
+  z-index: 3;
+}
+
+.portrait-trigger[aria-pressed="true"] .portrait,
+.portrait-trigger:focus-visible .portrait {
+  transform: scale(2.65);
+  box-shadow: 0 5px 15px #070c09a8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-trigger:hover {
+    z-index: 3;
+  }
+  .portrait-trigger:hover .portrait {
+    transform: scale(2.65);
+    box-shadow: 0 5px 15px #070c09a8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    transition: none !important;
+  }
+}
+
+
+/* === ../../widgets/base-city/local-clock/component.css === */
+/* BASE CITY · Inline Local Clock Badge (Below · 1.16em) */
+.city-clock {
+  --clock-sky: #d5e3de;
+  --clock-ink: #254a43;
+  --clock-rim: #9daea5;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .23em;
+  height: var(--chip-h, 1.16em);
+  margin-inline: .08em;
+  padding: 0 .28em;
+  border: 1px solid var(--clock-rim);
+  border-radius: .17em;
+  background: linear-gradient(140deg, #fff5, transparent 60%), var(--clock-sky);
+  box-shadow: inset 0 1px 0 #fff8, 0 .055em 0 #101d1833, 0 .08em .12em #0002;
+  color: var(--clock-ink);
+  font-size: inherit;
+  text-decoration: none;
+  vertical-align: -.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.clock-place {
+  font: 600 .6em/1.05 Georgia, "Songti SC", serif;
+}
+
+.clock-display {
+  display: grid;
+  gap: .08em;
+  padding-left: .4em;
+  border-left: 1px solid currentColor;
+  font-size: .4em;
+}
+
+.clock-time {
+  font: 500 1em/1.1 var(--mono, ui-monospace, "SFMono-Regular", monospace);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+
+.clock-day {
+  font: 500 .47em/1.2 var(--sans, system-ui, sans-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.clock-sky {
+  width: .31em;
+  height: .31em;
+  flex: 0 0 .31em;
+  margin-right: .04em;
+  border-radius: 50%;
+  background: #c88437;
+  box-shadow: 0 0 0 .065em #c8843720;
+}
+
+.city-clock[data-night="true"] {
+  --clock-sky: #26374a;
+  --clock-ink: #e9ddb7;
+  --clock-rim: #60717d;
+}
+
+.city-clock[data-night="true"] .clock-sky {
+  background: transparent;
+  box-shadow: inset -.09em -.035em 0 0 #ebd9a2;
+}
+
+.city-clock:is(:hover, :focus-visible) {
+  filter: brightness(1.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .city-clock {
+    transition: filter .2s ease, transform .2s ease;
+  }
+  .city-clock:is(:hover, :focus-visible) {
+    transform: translateY(-.04em);
+  }
+}
+
+
+/* === ../../widgets/life-list/reedbed/component.css === */
+.reed-trigger,
+.reed-scene {
+  --reed-shade: #849e71;
+  --reed-leaf: #adbf87;
+  --reed-dry: #c0a476;
+  --reed-seed: #e0bf86;
+  --bird-cream: #f1dab3;
+  --bird-blue: #a9c4ca;
+  --bird-rust: #d0a079;
+}
+
+:root[data-theme="light"] .reed-trigger,
+:root[data-theme="light"] .reed-scene {
+  --reed-shade: #517054;
+  --reed-leaf: #768850;
+  --reed-dry: #967a4e;
+  --reed-seed: #ab7541;
+  --bird-cream: #88624a;
+  --bird-blue: #47717d;
+  --bird-rust: #a86a42;
+}
+
+.reed-trigger {
+  position: relative;
+  padding: 0 .045em;
+  border: 0;
+  border-radius: .1em;
+  background: transparent;
+  color: var(--accent, #ecd7a2);
+  font: inherit;
+  font-style: italic;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reed-trigger::after {
+  content: '';
+  position: absolute;
+  inset: auto .045em -.025em;
+  border-bottom: 1px dotted currentColor;
+  opacity: .6;
+}
+
+.reed-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+/* === ../../widgets/featured-bird/bird-thumbnail/component.css === */
+[data-photo-widget] {
+  --u: .25em;
+  --photo-unit: calc(var(--u) * 6);
+  --photo-span: calc(var(--u) * 12);
+  --photo-width: var(--photo-unit);
+  --photo-height: var(--photo-unit);
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  margin-inline: .04em .06em;
+  scroll-margin-block-start: 24px;
+}
+
+[data-photo-size='landscape'],
+[data-photo-size='large-square'] {
+  --photo-width: var(--photo-span);
+}
+
+[data-photo-size='portrait'],
+[data-photo-size='large-square'] {
+  --photo-height: var(--photo-span);
+}
+
+.photo-widget-frame {
+  display: block;
+  flex: none;
+}
+
+.photo-widget-frame img {
+  display: block;
+  width: var(--photo-width);
+  height: var(--photo-height);
+  object-fit: contain;
+  border-radius: .2em;
+  background: var(--ink-tint, var(--canvas, #142731));
+}
+
+[data-photo-fit='cover'] .photo-widget-frame img {
+  object-fit: cover;
+  object-position: var(--photo-x, 50%) var(--photo-y, 50%);
+}
+
+.photo-widget-label {
+  display: grid;
+  align-self: baseline;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--photo-height);
+}
+
+.photo-widget-name {
+  overflow-wrap: anywhere;
+}
+
+[data-photo-selectable] .photo-widget-frame {
+  border-radius: .2em;
+  cursor: pointer;
+}
+
+[data-photo-selectable] .photo-widget-frame:focus-visible,
+[data-photo-editing] .photo-widget-frame {
+  outline: 1.5px solid var(--accent, #a6e2dd);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  [data-photo-selectable]:not([data-photo-editing]) .photo-widget-frame:hover {
+    outline: 1px solid var(--note-rule, var(--muted, #69969d));
+    outline-offset: 3px;
+  }
+}
+
+[data-photo-editing] {
+  padding-block-end: var(--photo-dock-clearance, 0px);
+}
+
+[data-photo-cropping] .photo-widget-frame {
+  cursor: grab;
+  outline-style: dashed;
+  touch-action: none;
+  user-select: none;
+}
+
+[data-photo-cropping] .photo-widget-frame:active {
+  cursor: grabbing;
+}
+
+[data-photo-meta] a {
+  color: inherit;
+  text-underline-offset: .18em;
+}
+
+[data-photo-caption]:not([hidden]) + a {
+  margin-inline-start: .5em;
+}
+
+.photo-widget-form {
+  --dock-surface: #101010;
+  --dock-recess: #1b1b1b;
+  --dock-line: #ffffff26;
+  --dock-text: #ffffff;
+  --dock-muted: #e5e5e5;
+  --dock-accent: #ffffff;
+  --dock-selected: #ffffff;
+  position: fixed;
+  z-index: 10;
+  inset: var(--dock-top, 0px) auto auto var(--dock-left, 0px);
+  display: flex;
+  flex-direction: column;
+  width: min(17rem, calc(100% - 24px));
+  border: 1px solid var(--dock-line);
+  border-radius: 11px;
+  color-scheme: dark;
+  color: var(--dock-text);
+  background: var(--dock-surface);
+  box-shadow: 0 8px 22px #00000040, inset 0 1px #ffffff0d;
+  font: 500 13px/1.35 var(--sans, system-ui, sans-serif);
+  box-sizing: border-box;
+}
+
+.photo-widget-form *,
+.photo-widget-form *::before,
+.photo-widget-form *::after {
+  box-sizing: border-box;
+}
+
+.photo-widget-form[hidden] {
+  display: none !important;
+}
+
+.photo-widget-form fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.photo-widget-form button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-widget-form :is(button, input):focus-visible,
+.photo-dock-sizes label:has(:focus-visible),
+.photo-dock-fit label:has(:focus-visible),
+.photo-dock-file:has(:focus-visible) {
+  outline: 2px solid var(--dock-accent);
+  outline-offset: 2px;
+}
+
+.photo-widget-form[data-photo-offscreen] {
+  visibility: hidden;
+}
+
+.photo-dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+}
+
+.photo-widget-form .photo-dock-sizes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 1;
+  gap: 2px;
+}
+
+.photo-dock-sizes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border-radius: 6px;
+  color: var(--dock-muted);
+}
+
+.photo-dock-sizes span {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+.photo-dock-sizes [value='landscape'] + span {
+  width: 18px;
+  height: 8px;
+}
+
+.photo-dock-sizes [value='portrait'] + span {
+  width: 8px;
+  height: 16px;
+}
+
+.photo-dock-sizes [value='large-square'] + span {
+  width: 16px;
+  height: 16px;
+}
+
+.photo-dock-sizes input,
+.photo-dock-fit input,
+.photo-dock-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .photo-dock-sizes label:hover,
+  .photo-dock-fit label:hover,
+  .photo-dock-actions [data-photo-tool]:hover,
+  .photo-dock-file:hover {
+    background: var(--dock-line);
+    color: var(--dock-text);
+  }
+  .photo-dock-actions .photo-dock-done:hover {
+    background: #e8e8e8;
+  }
+}
+
+.photo-dock-sizes label:has(:checked),
+.photo-dock-fit label:has(:checked),
+.photo-dock-actions button[aria-expanded='true'] {
+  background: var(--dock-selected);
+  color: #101010;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.photo-dock-actions [data-photo-tool='crop'][aria-expanded='true'] {
+  background: #78d880;
+  color: #101010;
+  box-shadow: inset 0 0 0 1px #78d880;
+}
+
+.photo-dock-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--dock-line);
+}
+
+.photo-dock-actions button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 34px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--dock-muted);
+  background: transparent;
+}
+
+.photo-dock-actions [data-photo-tool]::before,
+.photo-dock-actions [data-photo-tool]::after {
+  content: '';
+  grid-area: 1 / 1;
+}
+
+.photo-dock-actions .photo-dock-done {
+  min-width: 47px;
+  margin-inline-start: 2px;
+  background: var(--dock-accent);
+  color: #101010;
+  font-weight: 700;
+}
+
+.photo-dock-done:disabled {
+  opacity: .65;
+  cursor: progress;
+}
+
+[data-photo-tool='crop']::before,
+[data-photo-tool='crop']::after {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+}
+
+[data-photo-tool='crop']::before {
+  border-block-start: 0;
+  border-inline-end: 0;
+  translate: -2px -1px;
+}
+
+[data-photo-tool='crop']::after {
+  border-block-end: 0;
+  border-inline-start: 0;
+  translate: 2px 2px;
+}
+
+[data-photo-tool='details']::before {
+  translate: 0 -4px;
+  width: 13px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 4px currentColor, 0 8px currentColor;
+}
+
+.photo-dock-panel,
+.photo-dock-status {
+  margin: 0;
+  padding: 11px 12px;
+  border-block-start: 1px solid var(--dock-line);
+}
+
+.photo-dock-panel {
+  max-height: min(58vh, var(--dock-panel-room, 25rem));
+  overflow: auto;
+}
+
+.photo-dock-above .photo-dock {
+  order: 1;
+}
+
+.photo-dock-above :is(.photo-dock-panel, .photo-dock-status) {
+  border-block-start: 0;
+  border-block-end: 1px solid var(--dock-line);
+}
+
+.photo-dock-status {
+  color: var(--dock-muted);
+  font-size: 12px;
+}
+
+.photo-dock-status:empty {
+  display: none;
+}
+
+.photo-widget-form .photo-dock-fit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--dock-line);
+  border-radius: 9px;
+  background: var(--dock-recess);
+}
+
+.photo-dock-fit label {
+  position: relative;
+  display: grid;
+  min-height: 33px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--dock-muted);
+}
+
+.photo-widget-form .photo-dock-focus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.photo-dock-focus legend {
+  padding: 0;
+  margin-block-end: 8px;
+  color: var(--dock-muted);
+  font-size: 12px;
+}
+
+.photo-dock-focus label {
+  display: grid;
+  gap: 2px;
+}
+
+.photo-dock-focus label:has(:disabled) {
+  opacity: .55;
+}
+
+.photo-dock-focus input {
+  appearance: none;
+  width: 100%;
+  height: 25px;
+  margin: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.photo-dock-focus input:disabled {
+  cursor: default;
+}
+
+.photo-dock-focus input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #666666;
+}
+
+.photo-dock-focus input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #666666;
+}
+
+.photo-dock-focus input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dock-accent);
+}
+
+.photo-dock-focus input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dock-accent);
+}
+
+.photo-dock-hint {
+  margin: 9px 0 0;
+  color: var(--dock-muted);
+  font-size: 12px;
+}
+
+.photo-dock-details {
+  display: grid;
+  gap: 9px;
+}
+
+.photo-dock-details label {
+  display: grid;
+  gap: 4px;
+}
+
+.photo-dock-details :is(input[type='url'], input[type='text']) {
+  min-inline-size: 0;
+  width: 100%;
+  min-height: 37px;
+  padding: 6px 8px;
+  border: 1px solid var(--dock-line);
+  border-radius: 6px;
+  background: var(--dock-recess);
+  color: var(--dock-text);
+  font: inherit;
+}
+
+.photo-dock-details input::placeholder {
+  color: var(--dock-muted);
+}
+
+.photo-dock-file {
+  position: relative;
+  min-height: 36px;
+  justify-self: start;
+  place-items: center;
+  padding-inline: 9px;
+  border: 1px solid var(--dock-line);
+  border-radius: 6px;
+  color: var(--dock-accent);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-dock :is(button, label),
+  .photo-dock-fit label {
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .photo-dock-panel:not([hidden]) {
+    animation: photo-panel-in .16s ease-out;
+  }
+  @keyframes photo-panel-in {
+    from { opacity: .55; }
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-widget-form {
+    width: min(18rem, calc(100% - 24px));
+  }
+  .photo-dock-sizes label,
+  .photo-dock-actions button {
+    min-height: 44px;
+  }
+  .photo-dock-actions button {
+    min-width: 36px;
+  }
+  .photo-dock-details :is(input[type='url'], input[type='text']) {
+    font-size: 16px;
+  }
+}
+
+
+/* === ../../widgets/featured-bird/bird-call/component.css === */
+.call-pair {
+  white-space: nowrap;
+}
+
+.bird-call {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--inline-h, 0.96em);
+  padding: 0 0.08em;
+  margin-inline: 0.16em 0.1em;
+  border: 0;
+  background: transparent;
+  color: var(--wave-ink, var(--paper, #f1ede2));
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: var(--inline-va, -.14em);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.paragraph--zh .bird-call,
+:lang(zh) > .bird-call,
+[lang^="zh"] .bird-call {
+  margin-inline: 0.18em 0.06em;
+}
+
+.bird-call:active {
+  transform: scale(0.97);
+}
+
+.bird-call:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 4px;
+  border-radius: 0.16em;
+}
+
+.bird-call__svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.bird-call__bar {
+  fill: var(--wave-ink, var(--paper, #f1ede2));
+  transition: fill 130ms ease;
+}
+
+.bird-call.is-playing .bird-call__bar {
+  fill: var(--wave-unplayed, color-mix(in srgb, var(--paper, #f1ede2) 26%, transparent));
+}
+
+.bird-call.is-playing .bird-call__bar.is-played {
+  fill: var(--wave-played, var(--accent, light-dark(#2b5c3b, #f3d58c)));
+}
+
+.bird-call.is-playing .bird-call__bar.is-head {
+  fill: var(--wave-head, light-dark(#a85416, #fff6dc));
+}
+
+:root[data-theme="light"] .bird-call.is-playing .bird-call__bar.is-head {
+  fill: var(--wave-head, #a85416);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird-call,
+  .bird-call__bar {
+    transition: none;
+  }
+}
+
+
+/* === ../../primitives/expand-text/inline-unfold/component.css === */
+/* ============================================================
+   ExpandText · Inline Unfold (1:1 Emily Campbell .expand-word)
+   Standalone reusable component stylesheet.
+   ============================================================ */
+@property --fill-radius {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.expand-word {
+  --_pill-bg: var(--pill-bg, color-mix(in srgb, var(--paper, #1a1a1a) 10%, transparent));
+  --_pill-fill: var(--pill-fill, var(--paper, #000000));
+  --_pill-hover-ink: var(--pill-hover-ink, var(--canvas, #ffffff));
+  --enter-x: 50%;
+  --enter-y: 50%;
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  cursor: pointer;
+  overflow: clip;
+  height: var(--chip-h, 1.16em);
+  border: 0;
+  background: var(--_pill-bg);
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  line-height: 1;
+  padding: 0 .32em;
+  border-radius: 9999px;
+  text-decoration: none;
+  vertical-align: baseline;
+  transition: color .26s cubic-bezier(.22, 1, .36, 1), transform 140ms ease;
+}
+
+.expand-word:active {
+  transform: scale(0.97);
+}
+
+.expand-word::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--_pill-fill);
+  --fill-radius: 0%;
+  clip-path: circle(var(--fill-radius) at var(--enter-x) var(--enter-y));
+  transition: --fill-radius .26s cubic-bezier(.22, 1, .36, 1);
+}
+
+.expand-word:hover::before,
+.expand-word:focus-visible::before {
+  --fill-radius: 150%;
+}
+
+.expand-word:hover,
+.expand-word:focus-visible {
+  color: var(--_pill-hover-ink);
+}
+
+.expand-word:focus-visible {
+  outline: 2px solid var(--paper, currentColor);
+  outline-offset: 4px;
+}
+
+.expand-word[data-no-fill]::before {
+  display: none;
+}
+
+.expand-word[data-no-fill]:hover,
+.expand-word[data-no-fill]:focus-visible {
+  color: inherit;
+}
+
+/* 1:1 Emily blur-in reveal (700ms ease-out, blur 12px -> 0) */
+.expand-reveal {
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 700ms ease-out, filter 700ms ease-out;
+}
+
+.expand-reveal[hidden] {
+  display: none !important;
+}
+
+.expand-reveal.is-in {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-word,
+  .expand-word::before,
+  .expand-reveal {
+    transition: none !important;
+    filter: none !important;
+  }
+}
+
+
+/* === ../../primitives/underline-to-background/spring-fill/component.css === */
+/* ============================================================
+   UnderlineToBackground · Spring Fill
+   1:1 Fancy Components (underline-to-background) standalone CSS.
+   Inline Below-line-height primitive: stays on text baseline and
+   never inflates surrounding paragraph line-height.
+   ============================================================ */
+
+.utb {
+  --underline-height: 0.1em;
+  --underline-padding: 0.01em;
+  --utb-px: 0.04em;
+  --utb-radius: 0px;
+  --utb-target: var(--canvas, #f0f0f0);
+
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1.14;
+  padding-inline: var(--utb-px);
+  color: var(--utb-color, currentColor);
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.utb:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.utb-bg {
+  position: absolute;
+  left: 0;
+  bottom: calc(-1 * var(--underline-padding));
+  width: 100%;
+  height: calc(100% + var(--underline-padding));
+  background-color: currentColor;
+  border-radius: var(--utb-radius);
+  transform-origin: center bottom;
+  transform: scaleY(var(--utb-scale, 0.088));
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.utb-label {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+}
+
+/* Pure CSS fallback when component.js is not mounted */
+.utb:not([data-utb-mounted="1"]) .utb-bg {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.utb:not([data-utb-mounted="1"]) .utb-label {
+  transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.utb:not([data-utb-mounted="1"]):hover .utb-bg,
+.utb:not([data-utb-mounted="1"]):focus-visible .utb-bg,
+.utb:not([data-utb-mounted="1"]).is-active .utb-bg {
+  transform: scaleY(1);
+}
+
+.utb:not([data-utb-mounted="1"]):hover .utb-label,
+.utb:not([data-utb-mounted="1"]):focus-visible .utb-label,
+.utb:not([data-utb-mounted="1"]).is-active .utb-label {
+  color: var(--utb-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utb .utb-bg,
+  .utb .utb-label {
+    transition: none !important;
+  }
+}
+
+
+
+
+  </style>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #c9ecee;
+      --paper: #0c2b35;
+      --ink: #0c2b35;
+      --muted: #295968;
+      --accent: #095b70;
+      --edge: rgba(12, 43, 53, 0.18);
+      --veil: rgba(240, 251, 252, 0.62);
+      --letter-font: 'Fraunces', 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif SC', Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --u: 0.25em;
+    }
+
+    html[data-tide="ebb"] {
+      color-scheme: light;
+      --canvas: #f2dfc8;
+      --paper: #2a2118;
+      --ink: #2a2118;
+      --muted: #6e553b;
+      --accent: #9a4c1c;
+      --edge: rgba(42, 33, 24, 0.18);
+      --veil: rgba(253, 246, 236, 0.62);
+    }
+
+    html[data-tide="moon"] {
+      color-scheme: dark;
+      --canvas: #0b1c2c;
+      --paper: #e3f3fa;
+      --ink: #e3f3fa;
+      --muted: #8cb7cd;
+      --accent: #82e3ee;
+      --edge: rgba(180, 230, 246, 0.2);
+      --veil: rgba(8, 22, 36, 0.56);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--letter-font);
+      position: relative;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    #caustic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Left Vertical Tide Height Gauge */
+    .tide-ruler {
+      position: fixed;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      font: 500 10px/1 var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      pointer-events: none;
+      user-select: none;
+    }
+    .tide-ruler .tick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tide-ruler .tick::before {
+      content: '';
+      width: 12px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+    .tide-ruler .tick.is-mark {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tide-ruler .tick.is-mark::before {
+      width: 22px;
+      height: 2px;
+      opacity: 1;
+    }
+
+    /* Translucent Sunlit Shoal Reading Veil */
+    .shoal-wrap {
+      position: relative;
+      z-index: 3;
+      width: min(840px, calc(100% - 104px));
+      margin: clamp(22px, 4.5vh, 52px) auto 88px;
+      padding: clamp(26px, 4.2vw, 50px) clamp(24px, 4.6vw, 56px);
+      border-radius: 26px;
+      background: var(--veil);
+      border: 1px solid var(--edge);
+      backdrop-filter: blur(4px) saturate(1.1);
+      -webkit-backdrop-filter: blur(4px) saturate(1.1);
+      box-shadow: 0 24px 56px rgba(8, 36, 48, 0.14);
+      cursor: default;
+    }
+
+    .tide-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--edge);
+      margin-bottom: 28px;
+      font: 500 11.5px/1.2 var(--mono);
+    }
+    .tide-bar a {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.82;
+    }
+    .tide-bar a:hover { opacity: 1; text-decoration: underline; }
+
+    .tide-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tide-btn {
+      appearance: none;
+      border: 1px solid var(--edge);
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: 500 11px/1.1 var(--mono);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tide-btn[aria-pressed="true"],
+    .tide-btn:hover {
+      background: var(--accent);
+      color: var(--canvas);
+      border-color: var(--accent);
+    }
+
+    /* Breathing Fraunces Title */
+    .shoal-head {
+      margin-bottom: 28px;
+    }
+    .shoal-head h1 {
+      margin: 0;
+      font-family: 'Fraunces', 'Noto Serif SC', serif;
+      font-size: clamp(34px, 5.2vw, 60px);
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144, "wght" 460, "SOFT" 80, "WONK" 1;
+      transition: font-variation-settings 0.2s ease;
+    }
+    .shoal-head p {
+      margin: 10px 0 0;
+      font: 500 12px/1.5 var(--mono);
+      color: var(--muted);
+    }
+
+    .paragraph {
+      margin: 0 0 26px;
+    }
+    .paragraph > p {
+      margin: 0;
+      font: 400 clamp(19px, 2.2vw, 25px)/1.82 var(--letter-font);
+      font-variation-settings: "opsz" 36, "SOFT" 48, "WONK" 0;
+      text-wrap: pretty;
+    }
+    .identity { white-space: nowrap; }
+
+    /* Animated Wavy Liquid Underline */
+    .wave-word {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      color: var(--accent);
+      text-decoration: underline wavy color-mix(in srgb, var(--accent) 65%, transparent);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1.5px;
+      font-variation-settings: "opsz" 72, "wght" 540, "SOFT" 100, "WONK" 1;
+      transition: font-variation-settings 0.25s ease;
+    }
+    .wave-word:hover {
+      font-variation-settings: "opsz" 144, "wght" 700, "SOFT" 100, "WONK" 1;
+    }
+
+    .expand-word {
+      --pill-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+      --pill-fill: var(--accent);
+      --pill-hover-ink: var(--canvas);
+    }
+    .utb {
+      --utb-fill: var(--accent);
+      --utb-hover-ink: var(--canvas);
+    }
+
+    .shoal-foot {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--edge);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .signature {
+      margin: 0;
+      font: italic 500 26px/1 var(--letter-font);
+    }
+    .shoal-meta {
+      font: 500 11px/1.3 var(--mono);
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .tide-ruler { display: none; }
+      .shoal-wrap { width: calc(100% - 24px); padding: 20px 16px 30px; border-radius: 18px; }
+      .paragraph > p { font-size: clamp(18px, 4.8vw, 22px); line-height: 1.82; }
+    }
+  </style>
+
+</head>
+<body>
+  <canvas id="caustic-canvas" aria-hidden="true"></canvas>
+
+  <main class="shoal-wrap">
+    <header class="tide-bar">
+      <a href="../index.html">← 列表</a>
+      <div class="tide-pills">
+        <button type="button" class="tide-btn" id="theme-cycle">主题 · 涨潮晨光</button>
+      </div>
+    </header>
+
+    <div class="paragraph greeting">
+      <p id="caustic-h1">嗨，</p>
+    </div>
+
+    <div class="paragraph">
+      <p>
+        我是<span class="identity">阿哲<button type="button" class="portrait-trigger" id="portrait-trigger" data-name="阿哲" aria-pressed="false" aria-label="放大阿哲头像"><img class="portrait" src="../assets/site/assets/lin-yu.webp" width="320" height="320" alt="阿哲" decoding="sync" fetchpriority="high"></button></span>，常驻<a class="city-clock" data-time-zone="Asia/Shanghai" href="https://www.google.com/maps/search/?api=1&amp;query=Shenzhen+Bay" target="_blank" rel="noopener noreferrer"><span class="clock-sky" aria-hidden="true"></span><span class="clock-place">深圳湾</span><span class="clock-display"><time class="clock-time" aria-label="当地时间">UTC+8</time><span class="clock-day">Local</span></span></a>，所有关于鸟的记忆，几乎都和<span class="wave-word">潮位表</span>与红树林浅滩绑在一起。
+      </p>
+    </div>
+
+    <div class="paragraph">
+      <p>
+        真正把我拉进观鸟坑的，是滩涂浅水里低头扫水的<span id="caustic-spark" data-photo-widget data-photo-size="landscape" data-photo-fit="cover"><a class="photo-widget-frame" data-photo-frame><img src="../assets/site/assets/spoonbill.webp" width="960" height="720" alt="黑脸琵鹭" decoding="sync" fetchpriority="high"></a><span class="photo-widget-label"><span class="photo-widget-name">黑脸琵鹭</span></span></span>；这六年一共攒下 <button class="reed-trigger" type="button">842</button> 种鸟，每次退潮露出的泥滩都像摊开一页<span class="utb" role="button" tabindex="0">东亚—澳大利西亚迁飞区</span>的来信。
+      </p>
+    </div>
+
+    <div class="paragraph">
+      <p>
+        清晨守在堤岸上，常先听见远处苇荡飘来一声清亮鸣叫<span class="call-pair"><button type="button" class="bird-call" data-species="wt-sparrow" aria-label="播放鸟鸣" aria-pressed="false"></button></span>，才看见那只闪着蓝橙金属光的<span id="caustic-wish" data-photo-widget data-photo-size="small-square" data-photo-fit="cover"><a class="photo-widget-frame" data-photo-frame><img src="../assets/site/assets/kingfisher.webp" width="960" height="960" alt="普通翠鸟" decoding="sync" fetchpriority="high"></a><span class="photo-widget-label"><span class="photo-widget-name">普通翠鸟</span></span></span>贴着水波掠过——这就是我<span role="button" tabindex="0" class="expand-word" data-mode="add" data-content="：每个周末按潮汐表起床，赶在满潮前两小时把鸻鹬群最密的泥滩走完一圈">按潮汐生活的方式</span>。
+      </p>
+    </div>
+
+    <footer class="shoal-foot">
+      <p class="signature">Azhe · 阿哲</p>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-cycle');
+    const h1 = document.getElementById('caustic-h1');
+    const tides = [
+      { id: 'morning', idx: 0, label: '涨潮晨光', theme: 'light' },
+      { id: 'ebb',     idx: 1, label: '落潮金滩', theme: 'light' },
+      { id: 'moon',    idx: 2, label: '月夜汐潮', theme: 'dark' }
+    ];
+    let tideIdx = 0;
+    let tideMode = 0;
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        tideIdx = (tideIdx + 1) % tides.length;
+        const info = tides[tideIdx];
+        tideMode = info.idx;
+        root.dataset.tide = info.id;
+        root.dataset.theme = info.theme;
+        themeBtn.textContent = '主题 · ' + info.label;
+      });
+    }
+
+    // Pointer-reactive Fraunces SOFT & wght optical breathing
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ripples = []; // up to 6 active click ripples { x, y, t }
+    let currentTime = 0;
+
+    let h1Raf = 0, pnx = 0.5, pny = 0.5;
+    window.addEventListener('pointermove', (e) => {
+      if (reduced) return;
+      pnx = e.clientX / window.innerWidth;
+      pny = e.clientY / window.innerHeight;
+      if (h1Raf) return;
+      h1Raf = requestAnimationFrame(() => {
+        h1Raf = 0;
+        const soft = (36 + pny * 44).toFixed(0);
+        h1.style.fontVariationSettings = `"opsz" 36, "wght" 400, "SOFT" ${soft}, "WONK" 0`;
+      });
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, input, .studio-dock, .studio-sheet')) return;
+      ripples.push({ x: e.clientX / window.innerWidth, y: 1 - e.clientY / window.innerHeight, t: currentTime });
+      if (ripples.length > 6) ripples.shift();
+    });
+
+    // WebGL2 Dual-Layer Voronoi Water Caustics Shader with Interactive Ripples
+    const canvas = document.getElementById('caustic-canvas');
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+
+    if (gl) {
+      const vs = `#version 300 es
+        layout(location=0) in vec2 aPos;
+        out vec2 vUv;
+        void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+      const fs = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 fragColor;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform int uMode;
+        uniform vec3 uRipples[6];
+        uniform int uRippleCount;
+
+        vec2 hash2(vec2 p) {
+          p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+          return fract(sin(p) * 43758.5453);
+        }
+
+        // Voronoi edge distance creates crisp sunlit caustic filaments
+        float voronoiCaustic(vec2 x, float t) {
+          vec2 n = floor(x);
+          vec2 f = fract(x);
+          float md1 = 8.0, md2 = 8.0;
+          for (int j = -1; j <= 1; j++) {
+            for (int i = -1; i <= 1; i++) {
+              vec2 g = vec2(float(i), float(j));
+              vec2 o = hash2(n + g);
+              o = 0.5 + 0.45 * sin(t + 6.2831 * o);
+              vec2 r = g + o - f;
+              float d = dot(r, r);
+              if (d < md1) { md2 = md1; md1 = d; }
+              else if (d < md2) { md2 = d; }
+            }
+          }
+          return sqrt(md2) - sqrt(md1);
+        }
+
+        void main() {
+          float ar = uRes.x / uRes.y;
+          vec2 uv = vUv;
+          vec2 p = vec2(uv.x * ar, uv.y);
+
+          // Apply interactive click ripples to water UV refraction
+          vec2 ripOffset = vec2(0.0);
+          float ripHighlight = 0.0;
+          for (int i = 0; i < 6; i++) {
+            if (i >= uRippleCount) break;
+            vec3 rp = uRipples[i];
+            float age = uTime - rp.z;
+            if (age > 0.0 && age < 4.5) {
+              vec2 c = vec2(rp.x * ar, rp.y);
+              vec2 dvec = p - c;
+              float dist = length(dvec) + 0.0001;
+              float radius = age * 0.32;
+              float wave = sin((dist - radius) * 46.0) * exp(-abs(dist - radius) * 14.0) * exp(-age * 0.85);
+              ripOffset += (dvec / dist) * wave * 0.022;
+              ripHighlight += max(0.0, wave) * 0.45;
+            }
+          }
+
+          vec2 wp = p * 4.4 + ripOffset * 14.0;
+          float c1 = voronoiCaustic(wp + vec2(uTime * 0.12, uTime * 0.07), uTime * 0.85);
+          float c2 = voronoiCaustic(wp * 1.45 - vec2(uTime * 0.09, -uTime * 0.11), uTime * 0.65 + 2.4);
+
+          float net1 = pow(1.0 - smoothstep(0.0, 0.24, c1), 2.4);
+          float net2 = pow(1.0 - smoothstep(0.0, 0.28, c2), 2.2);
+          float caustic = clamp(net1 * 0.72 + net2 * 0.48 + ripHighlight, 0.0, 1.0);
+
+          vec3 waterDeep, waterShallow, lightRay;
+          if (uMode == 1) {
+            // Golden Ebb
+            waterDeep    = vec3(0.84, 0.70, 0.56);
+            waterShallow = vec3(0.95, 0.87, 0.76);
+            lightRay     = vec3(1.00, 0.97, 0.86);
+          } else if (uMode == 2) {
+            // Moonlit Tide
+            waterDeep    = vec3(0.035, 0.09, 0.155);
+            waterShallow = vec3(0.075, 0.17, 0.26);
+            lightRay     = vec3(0.56, 0.86, 0.95);
+          } else {
+            // Morning Flood
+            waterDeep    = vec3(0.50, 0.80, 0.85);
+            waterShallow = vec3(0.79, 0.93, 0.94);
+            lightRay     = vec3(0.98, 1.00, 0.99);
+          }
+
+          vec3 col = mix(waterDeep, waterShallow, smoothstep(0.0, 1.0, uv.y * 0.85 + 0.15));
+          col = mix(col, lightRay, caustic * (uMode == 2 ? 0.42 : 0.62));
+          fragColor = vec4(col, 1.0);
+        }`;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uMode = gl.getUniformLocation(prog, 'uMode');
+      const uRipples = gl.getUniformLocation(prog, 'uRipples[0]');
+      const uRippleCount = gl.getUniformLocation(prog, 'uRippleCount');
+      const ripArr = new Float32Array(18);
+
+      function resize() {
+        const scale = Math.min(0.55, 920 / Math.max(window.innerWidth, 1));
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      let rafId = 0;
+      function frame(ts) {
+        if (document.hidden) { rafId = 0; return; }
+        currentTime = reduced ? 0 : ts * 0.001;
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, currentTime);
+        gl.uniform1i(uMode, tideMode);
+        ripArr.fill(0);
+        for (let i = 0; i < ripples.length; i++) {
+          ripArr[i * 3] = ripples[i].x;
+          ripArr[i * 3 + 1] = ripples[i].y;
+          ripArr[i * 3 + 2] = ripples[i].t;
+        }
+        gl.uniform3fv(uRipples, ripArr);
+        gl.uniform1i(uRippleCount, ripples.length);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        rafId = requestAnimationFrame(frame);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !rafId) rafId = requestAnimationFrame(frame);
+      });
+      rafId = requestAnimationFrame(frame);
+    }
+  </script>
+  <script data-zero-lag-js>
+window.__BIRD_CALL_WAVEFORMS__ = {"indian-cuckoo":{"audio":"assets/indian-cuckoo.mp3","duration":1.32,"bars":[0.0,0.0,0.0,0.226,0.76,0.457,0.115,0.173,0.579,0.872,0.387,0.154,0.22,0.693,1.0,0.427,0.36,0.352,0.511,0.408,0.184,0.068,0.079,0.072,0.035,0.0],"pitches":[0.4,0.588,0.413,0.427,0.548,0.534,0.507,0.561,0.467,0.507,0.521,0.521,0.521,0.575,0.588,0.588,0.588,0.588,0.332,0.292,0.305,0.319,0.292,0.602,0.602,0.588],"syllables":[{"text":"快","t0":0.14,"t1":0.28},{"text":"割","t0":0.37,"t1":0.54},{"text":"麦","t0":0.62,"t1":0.83},{"text":"插禾","t0":0.86,"t1":1.08}]},"cuckoo":{"audio":"assets/cuckoo.mp3","duration":2.38,"bars":[0.0,0.0,0.584,0.801,0.016,0.0,0.684,0.927,0.491,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.607,0.808,0.03,0.0,0.705,1.0,0.517,0.0,0.0],"pitches":[0.119,0.03,0.538,0.628,0.538,0.568,0.299,0.269,0.269,0.269,0.269,0.269,0.269,0.149,0.149,0.06,0.299,0.119,0.089,0.03,0.089,0.568,0.598,0.598,0.568,0.269,0.269,0.269,0.269,0.239],"syllables":[{"text":"布","t0":0.16,"t1":0.34},{"text":"谷","t0":0.45,"t1":0.72},{"text":"布","t0":1.66,"t1":1.84},{"text":"谷","t0":1.96,"t1":2.24}]},"wt-sparrow":{"audio":"assets/wt-sparrow.mp3","duration":3.25,"bars":[0.19,0.287,0.309,0.334,0.357,0.307,0.367,0.373,0.193,0.0,0.756,0.919,0.704,0.793,0.606,1.0,0.54,0.916,0.374,0.0,0.142,0.827,0.68,0.619,0.716,0.2,0.266,0.612,0.51,0.621,0.608,0.549,0.0,0.0],"pitches":[0.287,0.26,0.253,0.26,0.253,0.247,0.253,0.253,0.213,0.247,0.738,0.758,0.704,0.718,0.711,0.724,0.731,0.704,0.63,0.058,0.738,0.698,0.65,0.644,0.657,0.664,0.711,0.644,0.637,0.65,0.671,0.644,0.644,0.644],"syllables":[{"text":"Old","t0":0.14,"t1":0.82},{"text":"Sam","t0":0.94,"t1":1.56},{"text":"Pea-bo-dy","t0":1.6,"t1":2.42},{"text":"Pea-bo-dy","t0":2.52,"t1":3.12}]}};
+;
+/* === ../../widgets/avatar/inline-hover/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/widgets/avatar/inline-hover/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+
+  let globalsBound = false;
+
+  function setPortrait(trigger, enlarged) {
+    trigger.setAttribute('aria-pressed', String(enlarged));
+    const who = trigger.dataset.name;
+    if (who) {
+      trigger.setAttribute('aria-label', enlarged ? `Shrink ${who} portrait` : `Enlarge ${who} portrait`);
+    }
+  }
+
+  function bindGlobals() {
+    if (globalsBound) return;
+    globalsBound = true;
+
+    document.addEventListener('click', (event) => {
+      for (const trigger of document.querySelectorAll('.portrait-trigger[aria-pressed="true"]')) {
+        if (!trigger.contains(event.target)) {
+          setPortrait(trigger, false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const open = [...document.querySelectorAll('.portrait-trigger[aria-pressed="true"]')];
+      if (!open.length) return;
+      open.forEach((trigger) => setPortrait(trigger, false));
+      open[0].focus({ preventScroll: true });
+    });
+  }
+
+  function init(root = document) {
+    bindGlobals();
+    const triggers = root.matches?.('.portrait-trigger')
+      ? [root]
+      : [...root.querySelectorAll('.portrait-trigger')];
+
+    for (const trigger of triggers) {
+      if (trigger.dataset.inlineHoverMounted === '1') continue;
+      trigger.dataset.inlineHoverMounted = '1';
+      if (!trigger.hasAttribute('aria-pressed')) {
+        trigger.setAttribute('aria-pressed', 'false');
+      }
+
+      trigger.addEventListener('click', () => {
+        const next = trigger.getAttribute('aria-pressed') !== 'true';
+        for (const other of document.querySelectorAll('.portrait-trigger[aria-pressed="true"]')) {
+          if (other !== trigger) setPortrait(other, false);
+        }
+        setPortrait(trigger, next);
+        window.birderFeedback?.play(next ? 'thud' : 'close');
+      });
+    }
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['avatar/inline-hover'] = { init, baseUrl: BASE_URL.href };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../widgets/base-city/local-clock/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/widgets/base-city/local-clock/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+
+  const registry = new Map();
+  let timerId = null;
+  let visibilityBound = false;
+
+  function updateEntry(element, formatter, now) {
+    const parts = Object.fromEntries(formatter.formatToParts(now).map((part) => [part.type, part.value]));
+    const time = element.querySelector('time');
+    if (time) {
+      time.textContent = `${parts.hour}:${parts.minute}`;
+      time.dateTime = now.toISOString();
+      time.setAttribute('aria-label', `Local time ${parts.hour}:${parts.minute}`);
+    }
+    const day = element.querySelector('.clock-day');
+    if (day) {
+      day.textContent = `${parts.weekday} · Local`;
+    }
+    // The icon indicates a local-hour range, independently of the weather.
+    element.dataset.night = String(Number(parts.hour) < 6 || Number(parts.hour) >= 18);
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    for (const [element, formatter] of registry) {
+      if (!element.isConnected) {
+        registry.delete(element);
+        continue;
+      }
+      updateEntry(element, formatter, now);
+    }
+    if (!registry.size && timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function ensureTicker() {
+    if (timerId === null && registry.size) {
+      timerId = setInterval(updateClocks, 15000);
+    }
+    if (!visibilityBound) {
+      visibilityBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateClocks();
+      });
+    }
+  }
+
+  function init(root = document) {
+    const nodes = root.matches?.('.city-clock[data-time-zone]')
+      ? [root]
+      : [...root.querySelectorAll('.city-clock[data-time-zone]')];
+
+    const now = new Date();
+    for (const element of nodes) {
+      if (element.dataset.localClockMounted === '1' && registry.has(element)) {
+        updateEntry(element, registry.get(element), now);
+        continue;
+      }
+      const timeZone = element.dataset.timeZone;
+      if (!timeZone) continue;
+      try {
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone,
+          hour: '2-digit',
+          minute: '2-digit',
+          weekday: 'short',
+          hourCycle: 'h23',
+        });
+        element.dataset.localClockMounted = '1';
+        registry.set(element, formatter);
+        updateEntry(element, formatter, now);
+      } catch {
+        // Ignore invalid IANA time zone identifiers.
+      }
+    }
+    ensureTicker();
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['base-city/local-clock'] = { init, update: updateClocks, baseUrl: BASE_URL.href };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../widgets/life-list/reedbed/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/widgets/life-list/reedbed/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+  const asset = (rel) => new URL(rel, BASE_URL).href;
+
+  const RETRACT_AT = 3.36;
+  const SCENE_END = 4.37;
+  const PALETTE_KEYS = ['reed-shade', 'reed-leaf', 'reed-dry', 'reed-seed', 'bird-cream', 'bird-blue', 'bird-rust'];
+  const DARK_FALLBACK = {
+    'reed-shade': '#849e71',
+    'reed-leaf': '#adbf87',
+    'reed-dry': '#c0a476',
+    'reed-seed': '#e0bf86',
+    'bird-cream': '#f1dab3',
+    'bird-blue': '#a9c4ca',
+    'bird-rust': '#d0a079',
+  };
+  const LIGHT_FALLBACK = {
+    'reed-shade': '#517054',
+    'reed-leaf': '#768850',
+    'reed-dry': '#967a4e',
+    'reed-seed': '#ab7541',
+    'bird-cream': '#88624a',
+    'bird-blue': '#47717d',
+    'bird-rust': '#a86a42',
+  };
+
+  // Keep the roots close together and let the leaves fan out above them.
+  const REEDS = [
+    { root: -8, lean: -27, height: 49, delay: 0.12, leaves: [-1], tone: 'shade' },
+    { root: -5, lean: -25, height: 71, delay: 0.08, leaves: [1, -1], tone: 'dry', plume: 10 },
+    { root: -2, lean: -14, height: 42, delay: 0.28, leaves: [-1], tone: 'leaf' },
+    { root: 1, lean: -13, height: 81, delay: 0, leaves: [-1, 1], tone: 'leaf', plume: 16 },
+    { root: 4, lean: -5, height: 63, delay: 0.23, leaves: [1, -1], tone: 'shade' },
+    { root: 7, lean: 3, height: 47, delay: 0.19, leaves: [-1], tone: 'leaf' },
+    { root: 10, lean: 12, height: 88, delay: 0.05, leaves: [1, -1], tone: 'dry', plume: 16 },
+    { root: 13, lean: 9, height: 61, delay: 0.29, leaves: [-1, 1], tone: 'leaf' },
+    { root: 16, lean: 22, height: 73, delay: 0.15, leaves: [1, -1], tone: 'shade', plume: 13 },
+    { root: 19, lean: 27, height: 51, delay: 0.22, leaves: [1], tone: 'leaf' },
+    { root: 22, lean: 33, height: 38, delay: 0.26, leaves: [1], tone: 'dry' },
+  ];
+
+  let birdsCache = null;
+  function getBirds() {
+    if (birdsCache) return birdsCache;
+    birdsCache = [
+      {
+        route: [[-19, -54], [-50, -84], [-114, -102], [-179, -93]],
+        delay: 1.76,
+        duration: 1.25,
+        size: 0.86,
+        rate: 5.8,
+        span: 11,
+        sweep: 6,
+        tone: 'rust',
+        body: new Path2D('M-12 2-6-1C-3-4 2-4 4-2 6-5 9-4 10-2l4 1-4 2C8 5 0 5-5 2l-7 2Z'),
+      },
+      {
+        route: [[18, -70], [47, -107], [120, -102], [198, -150]],
+        delay: 1.99,
+        duration: 1.21,
+        size: 1.02,
+        rate: 6.7,
+        span: 15,
+        sweep: 10,
+        tone: 'blue',
+        body: new Path2D('M-17-2-7-1C-3-4 2-3 5-2 8-5 11-3 12-1l3 1-3 1C8 4 0 4-8 2l-9 3 5-4Z'),
+      },
+      {
+        route: [[23, -41], [32, -71], [12, -146], [-13, -203]],
+        delay: 2.21,
+        duration: 1.13,
+        size: 0.78,
+        rate: 5.2,
+        span: 12,
+        sweep: 7,
+        tone: 'cream',
+        body: new Path2D('M-20 2-8-1C-5-5 0-5 5-3 7-6 11-5 11-2q4-1 4 2l-4 1C8 5 0 6-8 2l-12 3Z'),
+      },
+    ];
+    return birdsCache;
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const smooth = (value) => {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  };
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  let canvas = null;
+  let scene = null;
+  let frame = 0;
+  let activeTrigger = null;
+  let palette = { ...DARK_FALLBACK };
+  let observerStarted = false;
+
+  function isLightHost(el) {
+    const explicit = document.documentElement.dataset.theme;
+    if (explicit === 'light') return true;
+    if (explicit === 'dark') return false;
+    return getComputedStyle(el || document.body || document.documentElement).colorScheme !== 'dark';
+  }
+
+  function readPalette(trigger) {
+    const light = isLightHost(trigger);
+    const explicit = document.documentElement.dataset.theme;
+    const fallback = light ? LIGHT_FALLBACK : DARK_FALLBACK;
+    if (light && explicit !== 'light') {
+      palette = { ...LIGHT_FALLBACK };
+      return palette;
+    }
+    const style = getComputedStyle(trigger || canvas || document.documentElement);
+    palette = Object.fromEntries(
+      PALETTE_KEYS.map((name) => [name, style.getPropertyValue(`--${name}`).trim() || fallback[name]])
+    );
+    return palette;
+  }
+
+  function ensureCanvas() {
+    if (canvas && document.body.contains(canvas)) return canvas;
+    canvas = document.querySelector('.reed-scene');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.className = 'reed-scene';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.hidden = true;
+      document.body.prepend(canvas);
+    }
+    scene = canvas.getContext('2d');
+    return canvas;
+  }
+
+  function drawBlade(x, y, reach, side) {
+    scene.beginPath();
+    scene.moveTo(x, y);
+    scene.quadraticCurveTo(x + side * reach * 0.39, y - reach * 0.70, x + side * reach, y - reach * 0.51);
+    scene.quadraticCurveTo(x + side * reach * 0.55, y - reach * 0.43, x, y + 1);
+    scene.fill();
+  }
+
+  function drawPlume(x, y, length, lean, amount) {
+    if (amount <= 0) return;
+    scene.save();
+    scene.translate(x, y);
+    scene.rotate(lean * 0.008 + 0.16);
+    scene.scale(amount, amount);
+    scene.strokeStyle = palette['reed-seed'];
+    scene.lineWidth = 1;
+    scene.beginPath();
+    scene.moveTo(0, 2);
+    scene.quadraticCurveTo(1.4, -length * 0.58, 0, -length);
+    scene.stroke();
+    for (let tuft = 0; tuft < 8; tuft++) {
+      const height = length * (0.12 + tuft * 0.10);
+      const reach = Math.sin(((tuft + 1) / 9) * Math.PI) * (length * 0.36);
+      scene.beginPath();
+      scene.moveTo(0.5, -height);
+      scene.quadraticCurveTo(-reach * 0.65, -height - 1, -reach, -height - 4);
+      scene.moveTo(0.5, -height - 0.4);
+      scene.quadraticCurveTo(reach * 0.62, -height - 1, reach * 0.91, -height - 4.7);
+      scene.stroke();
+    }
+    scene.restore();
+  }
+
+  function drawReed(reed, index, time, still) {
+    const rising = still ? 1 : smooth((time - reed.delay) / 0.93);
+    const falling = still ? 0 : smooth((time - RETRACT_AT - (0.15 - reed.delay * 0.5)) / 0.84);
+    const growth = rising * (1 - falling);
+    if (growth <= 0) return;
+
+    const stir = still ? 0 : Math.sin(time * 2.7 + index * 0.81) * growth * 2.8;
+    const lean = reed.lean + stir;
+    const point = (at) => ({ x: reed.root + lean * (0.34 * at + 0.66 * at * at), y: -reed.height * at });
+    const tip = point(growth);
+    const color = palette['reed-' + reed.tone];
+    const stemInk = scene.createLinearGradient(0, 0, 0, -44);
+    stemInk.addColorStop(0, color + '70');
+    stemInk.addColorStop(1, color);
+    scene.strokeStyle = stemInk;
+    scene.lineWidth = reed.plume ? 1.22 : 0.9;
+    scene.beginPath();
+    scene.moveTo(reed.root, 0);
+    scene.quadraticCurveTo(reed.root + lean * 0.17 * growth, tip.y / 2, tip.x, tip.y);
+    scene.stroke();
+
+    scene.fillStyle = palette[reed.tone === 'shade' ? 'reed-shade' : 'reed-leaf'];
+    reed.leaves.forEach((side, leaf) => {
+      const at = 0.55 + leaf * 0.15;
+      const opening = smooth((growth - at) / 0.28);
+      const branch = point(at);
+      if (opening > 0) drawBlade(branch.x, branch.y, (20 + (index % 4) * 3 - leaf * 4) * opening, side);
+    });
+    if (reed.plume) drawPlume(tip.x, tip.y, reed.plume, lean, smooth((growth - 0.74) / 0.26));
+  }
+
+  function drawBird(bird, time) {
+    const age = time - bird.delay;
+    const progress = age / bird.duration;
+    if (progress <= 0 || progress >= 1) return;
+    const t = progress * (0.75 + 0.25 * progress);
+    const u = 1 - t;
+    const [start, first, second, end] = bird.route;
+    const x = u ** 3 * start[0] + 3 * u ** 2 * t * first[0] + 3 * u * t ** 2 * second[0] + t ** 3 * end[0];
+    const y = u ** 3 * start[1] + 3 * u ** 2 * t * first[1] + 3 * u * t ** 2 * second[1] + t ** 3 * end[1];
+    const dx = u ** 2 * (first[0] - start[0]) + 2 * u * t * (second[0] - first[0]) + t ** 2 * (end[0] - second[0]);
+    const dy = u ** 2 * (first[1] - start[1]) + 2 * u * t * (second[1] - first[1]) + t ** 2 * (end[1] - second[1]);
+    const glide = bird.tone === 'blue' ? smooth((progress - 0.36) / 0.14) : 0;
+    const stroke = mix(Math.sin(age * bird.rate * 2 * Math.PI), 0.12, glide);
+    const size = bird.size * mix(0.86, 0.62, progress);
+    scene.save();
+    scene.translate(x, y + stroke * 1.4);
+    scene.rotate(Math.atan2(dy, dx));
+    scene.scale(size, size);
+    scene.globalAlpha = smooth(progress / 0.10) * (1 - smooth((progress - 0.68) / 0.32));
+    scene.fillStyle = palette['bird-' + bird.tone];
+
+    const farWing = -bird.span * (0.60 + stroke * 0.45);
+    const nearWing = bird.span * (0.40 - stroke * 0.70);
+    scene.beginPath();
+    scene.moveTo(2, -1);
+    scene.quadraticCurveTo(-2, farWing * 0.84, -bird.sweep, farWing);
+    scene.quadraticCurveTo(-bird.sweep + 1, farWing * 0.28, -5, 1);
+    scene.fill();
+    scene.fill(bird.body);
+    scene.fillStyle = palette['bird-cream'];
+    scene.beginPath();
+    scene.moveTo(3, 0);
+    scene.quadraticCurveTo(0, nearWing * 0.87, -bird.sweep, nearWing);
+    scene.quadraticCurveTo(-bird.sweep - 1, nearWing * 0.54, -5, 1);
+    scene.fill();
+    scene.restore();
+  }
+
+  function play(trigger) {
+    ensureCanvas();
+    if (frame || !scene) return;
+    activeTrigger = trigger;
+    readPalette(trigger);
+    canvas.hidden = false;
+    const birds = getBirds();
+    const start = performance.now();
+    let width = 0;
+    let height = 0;
+
+    function paint(now) {
+      const elapsed = (now - start) / 1000;
+      const still = reduceMotion.matches;
+      if (elapsed >= (still ? 2.25 : SCENE_END)) {
+        frame = 0;
+        activeTrigger = null;
+        canvas.hidden = true;
+        return;
+      }
+
+      const bounds = canvas.getBoundingClientRect();
+      if (width !== bounds.width || height !== bounds.height) {
+        width = bounds.width;
+        height = bounds.height;
+        const density = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.ceil(width * density);
+        canvas.height = Math.ceil(height * density);
+        scene.setTransform(density, 0, 0, density, 0, 0);
+        scene.lineCap = 'round';
+        scene.lineJoin = 'round';
+      }
+
+      const digit = trigger.getBoundingClientRect();
+      const size = Math.min(0.88, digit.height / 39);
+      const center = digit.left + digit.width / 2 - 8 * size;
+      const base = digit.top + digit.height * 0.12;
+      scene.clearRect(0, 0, width, height);
+      scene.save();
+      scene.translate(center, base);
+      scene.scale(size, size);
+      REEDS.forEach((reed, index) => drawReed(reed, index, elapsed, still));
+      if (!still) birds.forEach((bird) => drawBird(bird, elapsed));
+      scene.restore();
+      frame = requestAnimationFrame(paint);
+    }
+
+    frame = requestAnimationFrame(paint);
+  }
+
+  function ensureThemeObserver() {
+    if (observerStarted || typeof MutationObserver === 'undefined') return;
+    observerStarted = true;
+    const obs = new MutationObserver(() => {
+      if (activeTrigger) readPalette(activeTrigger);
+    });
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'class', 'data-day-mode'],
+    });
+  }
+
+  function mount(trigger) {
+    if (trigger.dataset.reedbedMounted === '1') return;
+    trigger.dataset.reedbedMounted = '1';
+
+    ensureCanvas();
+    ensureThemeObserver();
+
+    trigger.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') play(trigger);
+    });
+    trigger.addEventListener('click', () => play(trigger));
+  }
+
+  function init(root = document) {
+    const list = root.matches?.('.reed-trigger') ? [root] : [...root.querySelectorAll('.reed-trigger')];
+    for (const el of list) mount(el);
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['life-list/reedbed'] = {
+    init,
+    refresh: () => readPalette(activeTrigger),
+    baseUrl: BASE_URL.href,
+    asset,
+  };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../widgets/featured-bird/bird-thumbnail/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/widgets/featured-bird/bird-thumbnail/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+  const asset = (rel) => new URL(rel, BASE_URL).href;
+
+  const SIZES = ['small-square', 'landscape', 'portrait', 'large-square'];
+  const OLD_SIZES = new Map([
+    ['inline', 'small-square'],
+    ['compact', 'small-square'],
+    ['half', 'landscape'],
+    ['regular', 'large-square'],
+    ['large', 'large-square'],
+    ['full', 'large-square'],
+  ]);
+  const FITS = ['natural', 'cover'];
+
+  const DEFAULT_EDITOR_HTML = `
+    <form class="photo-widget-form" novalidate hidden>
+      <div class="photo-dock">
+        <fieldset class="photo-dock-sizes" aria-label="Photo size">
+          <label title="Small square · 1×1"><input type="radio" name="size" value="small-square" aria-label="Small square · 1×1"><span aria-hidden="true"></span></label>
+          <label title="Landscape · 2×1"><input type="radio" name="size" value="landscape" aria-label="Landscape · 2×1"><span aria-hidden="true"></span></label>
+          <label title="Portrait · 1×2"><input type="radio" name="size" value="portrait" aria-label="Portrait · 1×2"><span aria-hidden="true"></span></label>
+          <label title="Large square · 2×2"><input type="radio" name="size" value="large-square" aria-label="Large square · 2×2"><span aria-hidden="true"></span></label>
+        </fieldset>
+        <div class="photo-dock-actions">
+          <button type="button" data-photo-tool="crop" aria-expanded="false" aria-label="Crop" title="Crop"></button>
+          <button type="button" data-photo-tool="details" aria-expanded="false" aria-label="Details" title="Details"></button>
+          <button class="photo-dock-done" type="submit" title="Save draft and return to the bird card">Done</button>
+        </div>
+      </div>
+      <section class="photo-dock-panel" data-photo-panel="crop" aria-label="Crop photo" hidden>
+        <fieldset class="photo-dock-fit" aria-label="Fit">
+          <label><input type="radio" name="fit" value="cover"> Fill frame</label>
+          <label><input type="radio" name="fit" value="natural"> Whole photo</label>
+        </fieldset>
+        <fieldset class="photo-dock-focus" data-photo-focus hidden>
+          <legend>Drag the photo in the text to reframe it.</legend>
+          <label>Horizontal <input type="range" name="x" min="0" max="100" value="50"></label>
+          <label>Vertical <input type="range" name="y" min="0" max="100" value="50"></label>
+        </fieldset>
+        <p class="photo-dock-hint" data-photo-crop-match hidden>This frame already matches the photo.</p>
+      </section>
+      <section class="photo-dock-panel photo-dock-details" data-photo-panel="details" aria-label="Photo details" hidden>
+        <label>Photo link <input type="url" name="link" placeholder="https://…"></label>
+        <label>Caption <input type="text" name="caption" maxlength="140"></label>
+        <label>Alt text <input type="text" name="alt" maxlength="240" required></label>
+        <label class="photo-dock-file">Replace photo <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+      </section>
+      <p class="photo-dock-status" role="status" data-photo-status></p>
+    </form>
+  `;
+
+  function getEditorTemplate() {
+    let tpl = document.getElementById('photo-widget-editor-template');
+    if (tpl && tpl.content?.firstElementChild) return tpl;
+    tpl = document.createElement('template');
+    tpl.id = 'photo-widget-editor-template';
+    tpl.innerHTML = DEFAULT_EDITOR_HTML.trim();
+    document.body.appendChild(tpl);
+    return tpl;
+  }
+
+  function photoLink(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+    } catch {
+      // Empty or incomplete URL
+    }
+    return '';
+  }
+
+  function cropPosition(value) {
+    return Math.round(Math.max(0, Math.min(100, value)));
+  }
+
+  function loadDraft(key, defaults) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (!saved) return defaults;
+      const size = OLD_SIZES.get(saved.size) ?? saved.size;
+      const customPhoto = typeof saved.src === 'string'
+        && saved.src.startsWith('data:image/webp;base64,')
+        && Number.isInteger(saved.width) && saved.width > 0
+        && Number.isInteger(saved.height) && saved.height > 0;
+      return {
+        ...defaults,
+        size: SIZES.includes(size) ? size : defaults.size,
+        fit: FITS.includes(saved.fit) ? saved.fit : defaults.fit,
+        x: Number.isFinite(saved.x) ? cropPosition(saved.x) : defaults.x,
+        y: Number.isFinite(saved.y) ? cropPosition(saved.y) : defaults.y,
+        alt: typeof saved.alt === 'string' ? saved.alt.trim() || defaults.alt : defaults.alt,
+        caption: typeof saved.caption === 'string' ? saved.caption : defaults.caption,
+        link: photoLink(saved.link),
+        ...(customPhoto && { src: saved.src, width: saved.width, height: saved.height }),
+      };
+    } catch {
+      return defaults;
+    }
+  }
+
+  async function preparePhoto(file) {
+    if (file.size > 15 * 1024 * 1024) throw new Error('Choose a photo under 15 MB.');
+    const source = await createImageBitmap(file);
+    try {
+      const scale = Math.min(1, 1440 / Math.max(source.width, source.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(source.width * scale));
+      canvas.height = Math.max(1, Math.round(source.height * scale));
+      canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+      const src = canvas.toDataURL('image/webp', 0.86);
+      if (!src.startsWith('data:image/webp;base64,')) throw new Error('This browser can’t prepare the photo.');
+      return { src, width: canvas.width, height: canvas.height };
+    } finally {
+      source.close();
+    }
+  }
+
+  let active = null;
+  let editGlobalsBound = false;
+  let layoutObserver = null;
+  let widgetCounter = 0;
+
+  function selectPhoto(session) {
+    if (session === active) return true;
+    if (active && !active.save()) return false;
+    active?.hide();
+    active = session;
+    active.show();
+    if (active.widget.id) {
+      history.replaceState(null, '', `#${active.widget.id}`);
+    }
+    return true;
+  }
+
+  function refreshActive() {
+    if (active) active.refresh();
+  }
+
+  function bindEditGlobals() {
+    if (editGlobalsBound) return;
+    editGlobalsBound = true;
+    if (typeof ResizeObserver !== 'undefined') {
+      layoutObserver = new ResizeObserver(refreshActive);
+    }
+    window.addEventListener('resize', refreshActive);
+    window.addEventListener('scroll', () => active?.place(), { passive: true });
+    window.visualViewport?.addEventListener('resize', refreshActive);
+    window.visualViewport?.addEventListener('scroll', () => active?.place(), { passive: true });
+    document.addEventListener('pointerdown', (event) => active?.dismissPanel(event.target));
+    document.fonts?.ready.then(refreshActive);
+  }
+
+  function setupPhoto(widget, editor) {
+    if (widget.dataset.birdThumbnailMounted === '1') return null;
+    widget.dataset.birdThumbnailMounted = '1';
+
+    const frame = widget.querySelector('[data-photo-frame]');
+    const image = frame?.querySelector('img');
+    if (!frame || !image) return null;
+
+    if (!widget.id) {
+      widgetCounter += 1;
+      widget.id = `photo-widget-${widgetCounter}`;
+    }
+
+    const form = editor?.content.firstElementChild.cloneNode(true);
+    const details = widget.dataset.photoDetails ? document.getElementById(widget.dataset.photoDetails) : null;
+    const meta = details?.querySelector('[data-photo-meta]');
+    const caption = meta?.querySelector('[data-photo-caption]');
+    const credit = meta?.querySelector('[data-photo-credit]');
+    const key = `birder-image-widget.v1.${location.pathname}.${widget.id}`;
+    const original = {
+      size: widget.dataset.photoSize || 'small-square',
+      fit: widget.dataset.photoFit || 'cover',
+      x: 50,
+      y: 50,
+      src: image.getAttribute('src'),
+      width: Number(image.getAttribute('width')) || image.naturalWidth || 960,
+      height: Number(image.getAttribute('height')) || image.naturalHeight || 960,
+      alt: image.alt,
+      caption: caption?.textContent.trim() ?? '',
+      link: frame.getAttribute('href') || '',
+    };
+    const draft = { ...loadDraft(key, original) };
+    let drag;
+
+    function renderCrop() {
+      widget.style.setProperty('--photo-x', `${draft.x}%`);
+      widget.style.setProperty('--photo-y', `${draft.y}%`);
+    }
+
+    function render() {
+      widget.dataset.photoSize = draft.size;
+      widget.dataset.photoFit = draft.fit;
+      if (image.getAttribute('src') !== draft.src) {
+        image.width = draft.width;
+        image.height = draft.height;
+        image.src = draft.src;
+      }
+      image.alt = draft.alt;
+      if (caption) {
+        caption.textContent = draft.caption;
+        caption.hidden = !draft.caption;
+      }
+      if (credit) credit.hidden = draft.src !== original.src;
+      if (meta) meta.hidden = (!caption || caption.hidden) && (!credit || credit.hidden);
+      if (draft.link && !editor) {
+        frame.href = draft.link;
+        frame.target = '_blank';
+        frame.rel = 'noopener';
+      } else {
+        frame.removeAttribute('href');
+      }
+      renderCrop();
+    }
+
+    render();
+    if (!form) return null;
+
+    const name = widget.querySelector('.photo-widget-name')?.textContent || 'bird';
+    const formId = `${widget.id}-editor`;
+    form.id = formId;
+    form.setAttribute('aria-label', `Edit ${name} photo`);
+    widget.dataset.photoSelectable = '';
+    frame.tabIndex = 0;
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('aria-label', `Edit ${name} photo`);
+    frame.setAttribute('aria-controls', formId);
+    frame.setAttribute('aria-pressed', 'false');
+
+    const preview = new URL(location.href);
+    preview.searchParams.delete('edit-photo');
+    preview.hash = widget.id;
+    (widget.closest('.paragraph') || document.body).append(form);
+
+    const { size, fit, photo, alt, x, y, link, caption: captionInput } = form.elements;
+    const focus = form.querySelector('[data-photo-focus]');
+    const cropMatch = form.querySelector('[data-photo-crop-match]');
+    const status = form.querySelector('[data-photo-status]');
+    const dock = form.querySelector('.photo-dock');
+    const done = form.querySelector('[type=submit]');
+    const tools = [...form.querySelectorAll('[data-photo-tool]')];
+    const panels = [...form.querySelectorAll('[data-photo-panel]')];
+    let openTool;
+    let dirty = false;
+
+    for (const tool of tools) {
+      const panel = panels.find((p) => p.dataset.photoPanel === tool.dataset.photoTool);
+      panel.id = `${formId}-${panel.dataset.photoPanel}`;
+      tool.setAttribute('aria-controls', panel.id);
+      tool.addEventListener('click', () => {
+        setTool(openTool === tool.dataset.photoTool ? undefined : tool.dataset.photoTool);
+      });
+    }
+    size.value = draft.size;
+    fit.value = draft.fit;
+    x.value = draft.x;
+    y.value = draft.y;
+    alt.value = draft.alt;
+    captionInput.value = draft.caption;
+    link.value = draft.link;
+
+    function place() {
+      if (form.hidden) return;
+      const gap = 8;
+      const clearance = dock.offsetHeight + 2 * gap;
+      widget.style.setProperty('--photo-dock-clearance', `${clearance}px`);
+      const bounds = frame.getBoundingClientRect();
+      const topEdge = window.visualViewport?.offsetTop ?? 0;
+      const bottomEdge = topEdge + (window.visualViewport?.height ?? window.innerHeight);
+      const offscreen = bounds.bottom <= topEdge || bounds.top >= bottomEdge;
+      form.toggleAttribute('data-photo-offscreen', offscreen);
+      if (offscreen) return;
+      const nameEl = widget.querySelector('.photo-widget-name');
+      const anchorBottom = Math.max(bounds.bottom, nameEl ? nameEl.getBoundingClientRect().bottom : bounds.bottom);
+      const below = bottomEdge - anchorBottom - 2 * gap;
+      const above = bounds.top - topEdge - 2 * gap;
+      const panel = panels.find((p) => !p.hidden);
+      const baseHeight = dock.offsetHeight + status.offsetHeight + 2;
+      const abovePhoto = baseHeight + (panel?.scrollHeight ?? 0) > below && above > below;
+      form.classList.toggle('photo-dock-above', abovePhoto);
+      form.style.setProperty('--dock-panel-room', `${Math.max(0, (abovePhoto ? above : below) - baseHeight)}px`);
+      const centered = bounds.left + (bounds.width - form.offsetWidth) / 2;
+      const left = Math.max(gap, Math.min(centered, window.innerWidth - form.offsetWidth - gap));
+      const top = abovePhoto ? bounds.top - gap - form.offsetHeight : anchorBottom + gap;
+      form.style.setProperty('--dock-left', `${left}px`);
+      form.style.setProperty('--dock-top', `${top}px`);
+    }
+
+    function cropOverflow() {
+      const { width, height } = image.getBoundingClientRect();
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      return { overflowX: image.naturalWidth * scale - width, overflowY: image.naturalHeight * scale - height };
+    }
+
+    function updateCropTool() {
+      const editingCrop = openTool === 'crop' && draft.fit === 'cover';
+      const { overflowX, overflowY } = editingCrop && image.naturalWidth ? cropOverflow() : { overflowX: 0, overflowY: 0 };
+      x.disabled = overflowX <= 0.5;
+      y.disabled = overflowY <= 0.5;
+      const canReframe = editingCrop && (!x.disabled || !y.disabled);
+      widget.toggleAttribute('data-photo-cropping', canReframe);
+      focus.hidden = !canReframe;
+      cropMatch.hidden = !editingCrop || !image.naturalWidth || canReframe;
+    }
+
+    function setTool(tool) {
+      openTool = tool;
+      for (const button of tools) button.setAttribute('aria-expanded', String(button.dataset.photoTool === tool));
+      for (const panel of panels) panel.hidden = panel.dataset.photoPanel !== tool;
+      updateCropTool();
+      place();
+    }
+
+    function updateDraft() {
+      draft.size = size.value;
+      draft.fit = fit.value;
+      draft.x = x.valueAsNumber;
+      draft.y = y.valueAsNumber;
+      draft.alt = alt.value.trim();
+      draft.caption = captionInput.value.trim();
+      draft.link = photoLink(link.value.trim());
+      alt.setCustomValidity(alt.value && !draft.alt ? 'Describe the photo in a few words.' : '');
+      link.setCustomValidity(link.value && !draft.link ? 'Enter a link starting with https:// or http://.' : '');
+      dirty = true;
+      status.textContent = '';
+      render();
+      updateCropTool();
+      place();
+    }
+
+    form.addEventListener('input', (event) => {
+      if (event.target !== photo) updateDraft();
+    });
+    photo.addEventListener('change', async () => {
+      const file = photo.files[0];
+      if (!file) return;
+      photo.disabled = done.disabled = true;
+      status.textContent = 'Preparing photo…';
+      place();
+      try {
+        Object.assign(draft, await preparePhoto(file));
+        alt.value = captionInput.value = link.value = '';
+        x.value = y.value = 50;
+        updateDraft();
+        status.textContent = 'Photo replaced in preview.';
+        alt.focus({ preventScroll: true });
+      } catch (error) {
+        status.textContent = error.name === 'Error' ? error.message : 'Couldn’t read that photo. Choose a JPEG, PNG or WebP.';
+      } finally {
+        photo.value = '';
+        photo.disabled = done.disabled = false;
+        place();
+      }
+    });
+
+    function save() {
+      if (done.disabled) return false;
+      if (!dirty) return true;
+      if (!form.checkValidity()) {
+        setTool('details');
+        form.reportValidity();
+        return false;
+      }
+      try {
+        localStorage.setItem(key, JSON.stringify(draft));
+        dirty = false;
+        return true;
+      } catch {
+        status.textContent = 'Couldn’t save this draft on this device.';
+        place();
+        return false;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (save()) location.assign(preview.href);
+    });
+
+    const session = {
+      widget,
+      place,
+      save,
+      refresh() {
+        place();
+        updateCropTool();
+      },
+      dismissPanel(target) {
+        if (openTool && !form.contains(target) && !widget.contains(target)) setTool(undefined);
+      },
+      show() {
+        widget.dataset.photoEditing = '';
+        frame.setAttribute('aria-pressed', 'true');
+        form.hidden = false;
+        place();
+      },
+      hide() {
+        form.hidden = true;
+        setTool(undefined);
+        widget.removeAttribute('data-photo-editing');
+        frame.setAttribute('aria-pressed', 'false');
+      },
+    };
+
+    frame.addEventListener('click', () => selectPhoto(session));
+    frame.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (selectPhoto(session)) form.querySelector('[name="size"]:checked')?.focus();
+    });
+    form.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const previous = openTool;
+      setTool(undefined);
+      if (previous) tools.find((t) => t.dataset.photoTool === previous)?.focus();
+      else frame.focus();
+    });
+    frame.addEventListener('dragstart', (event) => event.preventDefault());
+    image.addEventListener('load', session.refresh);
+    frame.addEventListener('pointerdown', (event) => {
+      if (!widget.hasAttribute('data-photo-cropping') || !event.isPrimary || event.button !== 0 || !image.naturalWidth) return;
+      drag = {
+        id: event.pointerId,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        x: draft.x,
+        y: draft.y,
+        ...cropOverflow(),
+      };
+      frame.setPointerCapture(event.pointerId);
+    });
+    frame.addEventListener('pointermove', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      if (drag.overflowX > 0.5) x.value = cropPosition(drag.x - (100 * (event.clientX - drag.clientX)) / drag.overflowX);
+      if (drag.overflowY > 0.5) y.value = cropPosition(drag.y - (100 * (event.clientY - drag.clientY)) / drag.overflowY);
+      draft.x = x.valueAsNumber;
+      draft.y = y.valueAsNumber;
+      dirty = true;
+      status.textContent = '';
+      renderCrop();
+    });
+    frame.addEventListener('lostpointercapture', () => {
+      drag = undefined;
+    });
+
+    layoutObserver?.observe(widget);
+    return session;
+  }
+
+  function init(root = document) {
+    const widgets = root.matches?.('[data-photo-widget]') ? [root] : [...root.querySelectorAll('[data-photo-widget]')];
+    if (!widgets.length) return;
+
+    const editMode = new URLSearchParams(location.search).has('edit-photo');
+    const editor = editMode ? getEditorTemplate() : null;
+    if (editor) bindEditGlobals();
+
+    const sessions = widgets.map((widget) => setupPhoto(widget, editor)).filter(Boolean);
+    if (editor && sessions.length && !active) {
+      selectPhoto(sessions.find((s) => `#${s.widget.id}` === location.hash) ?? sessions[0]);
+    }
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['featured-bird/bird-thumbnail'] = {
+    init,
+    baseUrl: BASE_URL.href,
+    asset,
+  };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../widgets/featured-bird/bird-call/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/widgets/featured-bird/bird-call/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+  const asset = (rel) => new URL(rel, BASE_URL).href;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeController = null;
+  let waveformsPromise = null;
+
+  function loadWaveforms() {
+    if (!waveformsPromise) {
+      waveformsPromise = fetch(asset('assets/waveforms.json'))
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .catch((err) => {
+          console.error('[bird-call] Failed to load waveforms:', err);
+          return null;
+        });
+    }
+    return waveformsPromise;
+  }
+
+  // Compact rhythmic resample: keeps real bird call silhouette crisp & balanced
+  function shapeBars(rawBars, targetCount) {
+    const out = [];
+    for (let i = 0; i < targetCount; i++) {
+      const pos = (i / (targetCount - 1)) * (rawBars.length - 1);
+      const lo = Math.floor(pos);
+      const hi = Math.min(rawBars.length - 1, lo + 1);
+      const frac = pos - lo;
+      const v = rawBars[lo] * (1 - frac) + rawBars[hi] * frac;
+      out.push(v < 0.09 ? 0 : Math.min(1, Math.pow(v, 0.86)));
+    }
+    return out;
+  }
+
+  class BareWaveController {
+    constructor(btn, spec) {
+      this.btn = btn;
+      this.spec = spec;
+
+      const count = btn.dataset.species === 'wt-sparrow' ? 28 : 24;
+      this.bars = shapeBars(spec.bars, count);
+      this.n = this.bars.length;
+
+      this.vbH = 38;
+      this.barW = 3.2;
+      this.step = 7.2;
+      this.padX = 1.6;
+      this.vbW = this.padX * 2 + (this.n - 1) * this.step + this.barW;
+      this.minH = this.barW;
+      this.maxH = 34;
+
+      this.currentH = new Float32Array(this.n);
+      this.targetH = new Float32Array(this.n);
+
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'bird-call__svg');
+      svg.setAttribute('viewBox', `0 0 ${this.vbW.toFixed(1)} ${this.vbH}`);
+      svg.setAttribute('aria-hidden', 'true');
+
+      this.rects = this.bars.map((amp, i) => {
+        const h = this.restHeight(amp);
+        this.currentH[i] = h;
+        this.targetH[i] = h;
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('class', 'bird-call__bar');
+        rect.setAttribute('x', (this.padX + i * this.step).toFixed(2));
+        rect.setAttribute('y', ((this.vbH - h) * 0.5).toFixed(2));
+        rect.setAttribute('width', this.barW.toFixed(2));
+        rect.setAttribute('height', h.toFixed(2));
+        rect.setAttribute('rx', (this.barW * 0.5).toFixed(2));
+        svg.appendChild(rect);
+        return rect;
+      });
+
+      btn.replaceChildren(svg);
+      this.svg = svg;
+
+      const audioSrc = btn.dataset.audio || asset(spec.audio);
+      this.audio = new Audio(audioSrc);
+      this.audio.preload = 'auto';
+
+      this.playing = false;
+      this.hoverIdx = -1;
+      this.rafId = 0;
+      this.tick = this.tick.bind(this);
+
+      if (!btn.hasAttribute('aria-pressed')) {
+        btn.setAttribute('aria-pressed', 'false');
+      }
+
+      btn.addEventListener('click', () => {
+        if (this.playing) this.stop();
+        else this.playFull();
+      });
+
+      btn.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || reducedMotion.matches) return;
+        const rect = this.svg.getBoundingClientRect();
+        const rel = (e.clientX - rect.left) / Math.max(1, rect.width);
+        this.hoverIdx = rel * (this.n - 1);
+        this.ensureLoop();
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        this.hoverIdx = -1;
+        this.ensureLoop();
+      });
+
+      this.audio.addEventListener('ended', () => {
+        this.stop();
+      });
+    }
+
+    restHeight(amp) {
+      return this.minH + amp * (this.maxH - this.minH);
+    }
+
+    ensureLoop() {
+      if (!this.rafId) {
+        this.rafId = requestAnimationFrame(this.tick);
+      }
+    }
+
+    playFull() {
+      if (activeController && activeController !== this) {
+        activeController.stop();
+      }
+      activeController = this;
+
+      try {
+        this.audio.currentTime = 0;
+      } catch (_) {}
+
+      const p = this.audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => this.stop());
+      }
+
+      this.playing = true;
+      this.btn.classList.add('is-playing');
+      this.btn.setAttribute('aria-pressed', 'true');
+      this.ensureLoop();
+    }
+
+    stop() {
+      if (!this.playing) return;
+      this.audio.pause();
+      try {
+        this.audio.currentTime = 0;
+      } catch (_) {}
+      this.playing = false;
+      this.btn.classList.remove('is-playing');
+      this.btn.setAttribute('aria-pressed', 'false');
+      for (const r of this.rects) {
+        r.classList.remove('is-played', 'is-head');
+      }
+      if (activeController === this) activeController = null;
+      this.ensureLoop();
+    }
+
+    tick(now) {
+      this.rafId = 0;
+      let needsMore = false;
+
+      let headPos = -1;
+      if (this.playing) {
+        const dur = (this.audio.duration && Number.isFinite(this.audio.duration))
+          ? this.audio.duration
+          : this.spec.duration;
+        const progress = Math.max(0, Math.min(1, this.audio.currentTime / Math.max(0.1, dur)));
+        headPos = progress * (this.n - 1);
+        needsMore = !this.audio.paused && !this.audio.ended;
+      }
+
+      for (let i = 0; i < this.n; i++) {
+        const amp = this.bars[i];
+        let target = this.restHeight(amp);
+
+        if (this.playing && headPos >= 0) {
+          const dist = Math.abs(i - headPos);
+          const isHead = dist < 1.15;
+          const isPlayed = i <= headPos;
+          this.rects[i].classList.toggle('is-played', isPlayed);
+          this.rects[i].classList.toggle('is-head', isHead);
+
+          if (!reducedMotion.matches && dist < 3.0) {
+            const proximity = Math.cos((dist / 3.0) * Math.PI * 0.5);
+            const vib = 0.5 + 0.5 * Math.sin(now * 0.028 + i * 1.4);
+            const extra = (3.5 + amp * 8.5) * proximity * (0.45 + 0.55 * vib);
+            target = Math.min(this.vbH - 1, target + extra);
+          }
+        } else if (this.hoverIdx >= 0 && !reducedMotion.matches) {
+          const d = Math.abs(i - this.hoverIdx);
+          if (d < 3.4) {
+            const wave = Math.cos((d / 3.4) * Math.PI * 0.5);
+            target = Math.min(this.vbH - 2, target + wave * (4.2 + amp * 3.8));
+          }
+        }
+
+        const prev = this.currentH[i];
+        const next = prev + (target - prev) * (this.playing ? 0.34 : 0.22);
+        this.currentH[i] = Math.abs(target - next) < 0.06 ? target : next;
+        if (Math.abs(target - this.currentH[i]) >= 0.06) {
+          needsMore = true;
+        }
+
+        const h = this.currentH[i];
+        this.rects[i].setAttribute('height', h.toFixed(2));
+        this.rects[i].setAttribute('y', ((this.vbH - h) * 0.5).toFixed(2));
+      }
+
+      if (needsMore) {
+        this.rafId = requestAnimationFrame(this.tick);
+      }
+    }
+  }
+
+  function init(root = document) {
+    const widgets = root.matches?.('.bird-call') ? [root] : [...root.querySelectorAll('.bird-call')];
+    const pending = widgets.filter((btn) => btn.dataset.birdCallMounted !== '1');
+    if (!pending.length) return;
+
+    for (const btn of pending) btn.dataset.birdCallMounted = '1';
+
+    if (window.__BIRD_CALL_WAVEFORMS__) {
+      const data = window.__BIRD_CALL_WAVEFORMS__;
+      for (const btn of pending) {
+        const spec = data[btn.dataset.species];
+        if (spec) new BareWaveController(btn, spec);
+      }
+      return;
+    }
+
+    loadWaveforms().then((data) => {
+      if (!data) return;
+      for (const btn of pending) {
+        const key = btn.dataset.species;
+        const spec = data[key];
+        if (spec) {
+          new BareWaveController(btn, spec);
+        }
+      }
+    });
+  }
+
+  function stopAll() {
+    if (activeController) activeController.stop();
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['featured-bird/bird-call'] = {
+    init,
+    stopAll,
+    baseUrl: BASE_URL.href,
+    asset,
+  };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../primitives/expand-text/inline-unfold/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/primitives/expand-text/inline-unfold/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+  const asset = (rel) => new URL(rel, BASE_URL).href;
+
+  function setEnterCoords(el, event) {
+    if (el.hasAttribute('data-no-fill')) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--enter-x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--enter-y', `${event.clientY - rect.top}px`);
+  }
+
+  function activateWord(el) {
+    if (!el || !el.isConnected) return;
+    const mode = el.dataset.mode || 'add';
+    const word = el.dataset.word || el.textContent;
+    const content = el.dataset.content || '';
+    const targetId = el.dataset.target;
+
+    window.birderFeedback?.play('open');
+
+    const frag = document.createDocumentFragment();
+    if (mode === 'replace') {
+      const span = document.createElement('span');
+      span.className = 'expand-reveal';
+      span.textContent = content;
+      frag.append(span);
+      requestAnimationFrame(() => span.classList.add('is-in'));
+    } else if (mode === 'add') {
+      frag.append(document.createTextNode(word));
+      const span = document.createElement('span');
+      span.className = 'expand-reveal';
+      span.textContent = content;
+      frag.append(span);
+      requestAnimationFrame(() => span.classList.add('is-in'));
+    } else {
+      frag.append(document.createTextNode(word));
+    }
+
+    el.replaceWith(frag);
+
+    if (targetId) {
+      const para = document.getElementById(targetId);
+      if (para) {
+        para.hidden = false;
+        init(para);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => para.classList.add('is-in'));
+        });
+      }
+    }
+  }
+
+  function bindWord(el) {
+    if (el.dataset.expandWordMounted === '1') return;
+    el.dataset.expandWordMounted = '1';
+
+    el.addEventListener('pointerenter', (e) => setEnterCoords(el, e));
+    el.addEventListener('pointerleave', (e) => setEnterCoords(el, e));
+    el.addEventListener('click', () => activateWord(el));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateWord(el);
+      }
+    });
+  }
+
+  function init(root = document) {
+    if (!root || !root.querySelectorAll) return;
+    for (const el of root.querySelectorAll('.expand-word:not([data-chain]):not([data-chain-id])')) {
+      bindWord(el);
+    }
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['expand-text/inline-unfold'] = {
+    init,
+    activate: activateWord,
+    asset,
+    baseUrl: BASE_URL.href,
+  };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+/* === ../../primitives/underline-to-background/spring-fill/component.js === */
+(() => {
+  const SCRIPT_URL = new URL("../assets/primitives/underline-to-background/spring-fill/component.js", location.href).href || '';
+  const BASE_URL = SCRIPT_URL ? new URL('./', SCRIPT_URL) : new URL('./', window.location.href);
+  const asset = (rel) => new URL(rel, BASE_URL).href;
+
+  const DEFAULT_HEIGHT_RATIO = 0.1;
+  const DEFAULT_PADDING_RATIO = 0.01;
+  const DEFAULT_STIFFNESS = 300;
+  const DEFAULT_DAMPING = 30;
+  const DEFAULT_MASS = 1;
+  const FIXED_STEP = 1 / 240;
+
+  const instances = new Set();
+  let reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  let globalListenersBound = false;
+  let resizeObserver = null;
+
+  const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (mq?.addEventListener) {
+    mq.addEventListener('change', (e) => {
+      reducedMotion = e.matches;
+    });
+  }
+
+  function parseNum(value, fallback) {
+    const n = Number.parseFloat(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function createInstance(el) {
+    if (el.dataset.utbMounted === '1') return null;
+    el.dataset.utbMounted = '1';
+
+    let bg = el.querySelector(':scope > .utb-bg');
+    let label = el.querySelector(':scope > .utb-label');
+
+    if (!bg || !label) {
+      const frag = document.createDocumentFragment();
+      while (el.firstChild) frag.appendChild(el.firstChild);
+
+      bg = document.createElement('span');
+      bg.className = 'utb-bg';
+      bg.setAttribute('aria-hidden', 'true');
+
+      label = document.createElement('span');
+      label.className = 'utb-label';
+      label.appendChild(frag);
+
+      el.append(bg, label);
+    }
+
+    const heightRatio = parseNum(el.dataset.underlineHeight, DEFAULT_HEIGHT_RATIO);
+    const paddingRatio = parseNum(el.dataset.underlinePadding, DEFAULT_PADDING_RATIO);
+    const stiffness = parseNum(el.dataset.stiffness, DEFAULT_STIFFNESS);
+    const damping = parseNum(el.dataset.damping, DEFAULT_DAMPING);
+
+    if (el.dataset.color) {
+      el.style.setProperty('--utb-color', el.dataset.color);
+    }
+    if (el.dataset.targetColor) {
+      el.style.setProperty('--utb-target', el.dataset.targetColor);
+    }
+
+    const inst = {
+      el,
+      bg,
+      label,
+      heightRatio,
+      paddingRatio,
+      stiffness,
+      damping,
+      minScale: 0.088,
+      value: 0,
+      velocity: 0,
+      target: 0,
+      rafId: 0,
+      lastTime: 0,
+      hovered: false,
+      focused: false,
+      pinned: false,
+      restColor: '',
+      measure,
+      setTarget,
+      syncState,
+      setPinned,
+    };
+
+    function targetColorExpr() {
+      return el.dataset.targetColor || 'var(--utb-target, var(--canvas, #f0f0f0))';
+    }
+
+    function applyVisual(p) {
+      const scale = inst.minScale + (1 - inst.minScale) * p;
+      bg.style.transform = `scaleY(${Math.max(0.001, scale).toFixed(5)})`;
+
+      const mixP = clamp(p, 0, 1);
+      if (mixP <= 0.001) {
+        label.style.color = '';
+      } else if (mixP >= 0.999) {
+        label.style.color = targetColorExpr();
+      } else {
+        const rest = inst.restColor || getComputedStyle(el).color;
+        label.style.color = `color-mix(in srgb, ${targetColorExpr()} ${(mixP * 100).toFixed(2)}%, ${rest})`;
+      }
+    }
+
+    function measure() {
+      if (!el.isConnected) return;
+      const cs = getComputedStyle(el);
+      const fontSize = parseFloat(cs.fontSize) || 16;
+      const underlineHeight = fontSize * heightRatio;
+      const underlinePadding = fontSize * paddingRatio;
+
+      el.style.setProperty('--underline-height', `${underlineHeight.toFixed(3)}px`);
+      el.style.setProperty('--underline-padding', `${underlinePadding.toFixed(3)}px`);
+
+      const boxHeight = el.getBoundingClientRect().height || fontSize * 1.14;
+      const totalBarHeight = boxHeight + underlinePadding;
+      inst.minScale = clamp(underlineHeight / Math.max(totalBarHeight, 1), 0.02, 1);
+      el.style.setProperty('--utb-scale', inst.minScale.toFixed(5));
+
+      inst.restColor = cs.color;
+      applyVisual(inst.value);
+    }
+
+    function tick(now) {
+      if (!inst.lastTime) inst.lastTime = now;
+      let dt = Math.min((now - inst.lastTime) / 1000, 0.05);
+      inst.lastTime = now;
+
+      let x = inst.value;
+      let v = inst.velocity;
+      const t = inst.target;
+
+      while (dt > 0) {
+        const step = dt > FIXED_STEP ? FIXED_STEP : dt;
+        const accel = (-stiffness * (x - t) - damping * v) / DEFAULT_MASS;
+        v += accel * step;
+        x += v * step;
+        dt -= step;
+      }
+
+      inst.value = x;
+      inst.velocity = v;
+
+      if (Math.abs(t - x) < 0.0005 && Math.abs(v) < 0.001) {
+        inst.value = t;
+        inst.velocity = 0;
+        inst.rafId = 0;
+        inst.lastTime = 0;
+        applyVisual(t);
+        return;
+      }
+
+      applyVisual(x);
+      inst.rafId = requestAnimationFrame(tick);
+    }
+
+    function setTarget(nextTarget) {
+      inst.target = nextTarget ? 1 : 0;
+      el.classList.toggle('is-active', inst.target === 1);
+      inst.restColor = getComputedStyle(el).color;
+
+      if (reducedMotion) {
+        if (inst.rafId) {
+          cancelAnimationFrame(inst.rafId);
+          inst.rafId = 0;
+        }
+        inst.value = inst.target;
+        inst.velocity = 0;
+        inst.lastTime = 0;
+        applyVisual(inst.value);
+        return;
+      }
+
+      if (!inst.rafId) {
+        inst.lastTime = 0;
+        inst.rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function syncState() {
+      setTarget(inst.hovered || inst.focused || inst.pinned);
+    }
+
+    function setPinned(flag) {
+      inst.pinned = Boolean(flag);
+      syncState();
+    }
+
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      inst.hovered = true;
+      syncState();
+    });
+
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      inst.hovered = false;
+      syncState();
+    });
+
+    el.addEventListener('focus', () => {
+      if (el.matches(':focus-visible')) {
+        inst.focused = true;
+        syncState();
+      }
+    });
+
+    el.addEventListener('blur', () => {
+      inst.focused = false;
+      syncState();
+    });
+
+    let lastPointerType = 'mouse';
+    el.addEventListener('pointerdown', (e) => {
+      lastPointerType = e.pointerType || 'mouse';
+    });
+
+    el.addEventListener('click', (e) => {
+      const href = el.getAttribute('href');
+      const isDemoAnchor = el.tagName === 'A' && (!href || href.startsWith('#'));
+      if (isDemoAnchor) e.preventDefault();
+
+      if (lastPointerType === 'touch') {
+        const next = !inst.pinned;
+        for (const other of instances) {
+          if (other !== inst && other.pinned) other.setPinned(false);
+        }
+        inst.setPinned(next);
+      } else if (el.getAttribute('role') === 'button' || isDemoAnchor) {
+        // Subtle tactile confirmation on click without trapping desktop hover
+        inst.velocity += inst.target ? -2.4 : 2.4;
+        if (!inst.rafId && !reducedMotion) {
+          inst.lastTime = 0;
+          inst.rafId = requestAnimationFrame(tick);
+        }
+      }
+    });
+
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const href = el.getAttribute('href');
+        if (el.tagName !== 'A' || !href || href.startsWith('#')) {
+          e.preventDefault();
+          inst.setPinned(!inst.pinned);
+        }
+      }
+    });
+
+    instances.add(inst);
+    if (resizeObserver) resizeObserver.observe(el);
+    measure();
+    return inst;
+  }
+
+  function measureAll() {
+    for (const inst of instances) {
+      if (!inst.el.isConnected) {
+        instances.delete(inst);
+        continue;
+      }
+      inst.measure();
+    }
+  }
+
+  function bindGlobalListeners() {
+    if (globalListenersBound) return;
+    globalListenersBound = true;
+
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => measureAll());
+    }
+
+    window.addEventListener('resize', measureAll, { passive: true });
+    document.fonts?.ready?.then(measureAll);
+
+    // Clear touch-pinned state when tapping outside any .utb (skip controls opting out)
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      if (e.target.closest?.('.utb, [data-utb-keep]')) return;
+      let changed = false;
+      for (const inst of instances) {
+        if (inst.pinned) {
+          inst.setPinned(false);
+          changed = true;
+        }
+      }
+      if (changed) {
+        document.dispatchEvent(new CustomEvent('utb:dismiss'));
+      }
+    });
+
+    // Re-sample resting ink color when theme attribute toggles
+    const themeObs = new MutationObserver(() => {
+      requestAnimationFrame(measureAll);
+    });
+    themeObs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'class'],
+    });
+  }
+
+  function init(root = document) {
+    if (!root || !root.querySelectorAll) return;
+    bindGlobalListeners();
+    for (const el of root.querySelectorAll('.utb')) {
+      createInstance(el);
+    }
+  }
+
+  function setAllPinned(flag) {
+    for (const inst of instances) {
+      inst.setPinned(flag);
+    }
+  }
+
+  function isAnyPinned() {
+    for (const inst of instances) {
+      if (inst.pinned) return true;
+    }
+    return false;
+  }
+
+  window.BirderComponents = window.BirderComponents || {};
+  window.BirderComponents['underline-to-background/spring-fill'] = {
+    init,
+    measureAll,
+    setAllPinned,
+    isAnyPinned,
+    asset,
+    baseUrl: BASE_URL.href,
+  };
+
+  if (false) {
+    document.addEventListener('DOMContentLoaded', () => init(document), { once: true });
+  } else {
+    init(document);
+  }
+})();
+
+;
+
+
+  </script>
+</body>
+</html>
