@@ -236,7 +236,7 @@
   }
 
   root.dataset.webgl = 'active';
-  const hasFloat = !!gl.getExtension('EXT_color_buffer_float');
+  const hasFloat = !matchMedia('(pointer: coarse)').matches && !!gl.getExtension('EXT_color_buffer_float');
   gl.getExtension('OES_texture_float_linear');
 
   const VERT_SRC = `#version 300 es
@@ -729,13 +729,19 @@ void main() {
   let paused = false;
   let pauseTimer = null;
 
+
+  let _scrollFreezeUntil = 0;
+  const _freezeScroll = () => { _scrollFreezeUntil = performance.now() + 220; };
+  window.addEventListener('scroll', _freezeScroll, { passive: true });
+  window.addEventListener('touchstart', _freezeScroll, { passive: true });
+  window.addEventListener('touchmove', _freezeScroll, { passive: true });
   let _lastDrawTs = 0;
   function loop(ts) {
     if (paused || document.hidden) {
       rafId = 0;
       return;
     }
-    if (ts - _lastDrawTs >= 32) {
+    if (ts >= _scrollFreezeUntil && ts - _lastDrawTs >= 32) {
       _lastDrawTs = ts;
       renderFrame(ts, false);
     }

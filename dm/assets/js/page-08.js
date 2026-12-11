@@ -1098,9 +1098,14 @@ const root = document.documentElement;
       window.addEventListener('resize', () => { if (resize(false)) { _lastTs = 0; frame(performance.now()); } });
 
       let rafId = 0;
+      let _scrollFreezeUntil = 0;
+      const _freezeScroll = () => { _scrollFreezeUntil = performance.now() + 220; };
+      window.addEventListener('scroll', _freezeScroll, { passive: true });
+      window.addEventListener('touchstart', _freezeScroll, { passive: true });
+      window.addEventListener('touchmove', _freezeScroll, { passive: true });
       function frame(ts) {
         if (document.hidden) { rafId = 0; return; }
-        if (ts - _lastTs < 32 && !reduced) { rafId = requestAnimationFrame(frame); return; }
+        if ((ts < _scrollFreezeUntil || ts - _lastTs < 32) && !reduced) { rafId = requestAnimationFrame(frame); return; }
         _lastTs = ts;
         currentTime = reduced ? 0 : ts * 0.001;
         gl.uniform2f(uRes, canvas.width, canvas.height);

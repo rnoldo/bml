@@ -2107,9 +2107,14 @@ const root = document.documentElement;
 
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let rafId = 0;
+      let _scrollFreezeUntil = 0;
+      const _freezeScroll = () => { _scrollFreezeUntil = performance.now() + 220; };
+      window.addEventListener('scroll', _freezeScroll, { passive: true });
+      window.addEventListener('touchstart', _freezeScroll, { passive: true });
+      window.addEventListener('touchmove', _freezeScroll, { passive: true });
       function frame(ts) {
         if (document.hidden) { rafId = 0; return; }
-        if (ts - _lastTs < 32 && !reduced) { rafId = requestAnimationFrame(frame); return; }
+        if ((ts < _scrollFreezeUntil || ts - _lastTs < 32) && !reduced) { rafId = requestAnimationFrame(frame); return; }
         _lastTs = ts;
         mx += (tx - mx) * 0.08;
         my += (ty - my) * 0.08;
